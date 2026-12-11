@@ -585,11 +585,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(prefers-reduced-motion:reduce){.ai-dot{animation:none}}
 
 /* ===== interactivity layer ===== */
-.cur{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(255,193,94,.65);opacity:0;display:grid;place-items:center;font:600 10px var(--mono);letter-spacing:.08em;color:#140f0a;text-transform:uppercase;transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s,opacity .3s}
-.cur.on{opacity:1}
-.cur.hov{width:52px;height:52px;margin:-26px 0 0 -26px;background:rgba(255,122,89,.12);border-color:var(--coral)}
-.cur.lbl{width:70px;height:70px;margin:-35px 0 0 -35px;background:var(--amber);border-color:var(--amber)}
-.cur.dn{width:24px;height:24px;margin:-12px 0 0 -12px}
 .glowcard{position:relative}
 .gc-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;z-index:0;background:radial-gradient(360px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--gcol,var(--coral)) 13%,transparent),transparent 55%)}
 .gc-glow::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(220px circle at var(--gx,50%) var(--gy,50%),var(--gcol,var(--coral)),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
@@ -612,7 +607,6 @@ h2.in .w>span{transform:none}
 .copy-btn{cursor:pointer;font-family:inherit;color:var(--ink)}
 .copy-btn .ok{display:none}
 .copy-btn.done .ok{display:inline}.copy-btn.done .cp{display:none}
-@media(hover:none),(pointer:coarse){.cur{display:none}}
 </style>
 </head>
 <body>
@@ -1390,20 +1384,6 @@ if(!RM&&fine)$$('.hl,.fde,.ph-kpis.imp>div,.ai-item').forEach(c=>{
   c.addEventListener('pointerleave',()=>{c.style.transform='';setTimeout(()=>c.classList.remove('tilting'),200)});
 });
 
-/* custom cursor ring */
-if(fine&&!RM){
-  const cur=document.createElement('div');cur.className='cur';document.body.appendChild(cur);
-  let tx=-100,ty=-100,x=-100,y=-100;
-  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.add('on')},{passive:true});
-  document.addEventListener('pointerleave',()=>cur.classList.remove('on'));
-  (function loop(){x+=(tx-x)*.2;y+=(ty-y)*.2;cur.style.transform=`translate3d(${x}px,${y}px,0)`;requestAnimationFrame(loop)})();
-  document.addEventListener('pointerover',e=>{
-    const lab=e.target.closest('.hl,.cprojects a');const int=e.target.closest('a,button,[role=button],.xp-head,.chip,input');
-    cur.classList.toggle('lbl',!!lab);cur.textContent=lab?'View':'';cur.classList.toggle('hov',!lab&&!!int);
-  });
-  addEventListener('pointerdown',()=>cur.classList.add('dn'));addEventListener('pointerup',()=>cur.classList.remove('dn'));
-}
-
 /* click burst */
 if(!RM)document.addEventListener('pointerdown',e=>{
   if(!e.target.closest('.btn,button,.chip,.cprojects a,.hl,nav a'))return;
@@ -1415,7 +1395,11 @@ if(!RM)document.addEventListener('pointerdown',e=>{
 /* hero parallax */
 const hw=$('.hero .wrap'),h1=$('.hero h1');
 if(!RM){
-  addEventListener('scroll',()=>{const y=scrollY;if(y>innerHeight*1.2)return;hw.style.transform=`translateY(${y*.22}px)`;hw.style.opacity=Math.max(0,1-y/(innerHeight*.85))},{passive:true});
+  const hero=$('.hero');
+  addEventListener('scroll',()=>{const b=hero.getBoundingClientRect().bottom;if(b<-50)return;
+    /* fade only once the hero's own bottom edge is in the top third of the screen, so text still being read never dims */
+    hw.style.opacity=Math.min(1,Math.max(0,b/(innerHeight*.3)));
+    hw.style.transform=fine?`translateY(${Math.max(0,scrollY)*.15}px)`:''},{passive:true});
   if(fine)$('.hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;h1.style.transform=`translate(${x*-14}px,${y*-10}px)`});
   h1.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';
 }
