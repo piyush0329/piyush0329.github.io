@@ -583,6 +583,36 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .ai-tag{font-family:var(--mono);font-size:10.5px;font-weight:500;padding:3px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
 .ai-item p{font-size:13.5px;color:var(--muted);line-height:1.55}
 @media(prefers-reduced-motion:reduce){.ai-dot{animation:none}}
+
+/* ===== interactivity layer ===== */
+.cur{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(255,193,94,.65);opacity:0;display:grid;place-items:center;font:600 10px var(--mono);letter-spacing:.08em;color:#140f0a;text-transform:uppercase;transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s,opacity .3s}
+.cur.on{opacity:1}
+.cur.hov{width:52px;height:52px;margin:-26px 0 0 -26px;background:rgba(255,122,89,.12);border-color:var(--coral)}
+.cur.lbl{width:70px;height:70px;margin:-35px 0 0 -35px;background:var(--amber);border-color:var(--amber)}
+.cur.dn{width:24px;height:24px;margin:-12px 0 0 -12px}
+.glowcard{position:relative}
+.gc-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;z-index:0;background:radial-gradient(360px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--gcol,var(--coral)) 13%,transparent),transparent 55%)}
+.gc-glow::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(220px circle at var(--gx,50%) var(--gy,50%),var(--gcol,var(--coral)),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glowcard:hover>.gc-glow{opacity:1}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.tilt.tilting{transition:transform .15s ease-out,border-color .3s,opacity .8s}
+h2 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .08em .14em 0;margin:0 -.08em -.14em 0}
+h2 .w>span{display:inline-block;transform:translateY(110%) rotate(4deg);transform-origin:left bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+h2.in .w>span{transform:none}
+.burst{position:fixed;z-index:9998;width:7px;height:7px;border-radius:50%;pointer-events:none;top:0;left:0}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;background:rgba(24,20,36,.85);backdrop-filter:blur(10px);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:18px;opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.to-top svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.to-top circle{fill:none;stroke-width:3}
+.to-top .bg{stroke:var(--line2)}
+.to-top .fg{stroke:url(#ttg);stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:150.8}
+.toast{position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--teal);color:#0b1f1a;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;transition:all .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 14px 40px -12px rgba(62,230,193,.6)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.copy-btn{cursor:pointer;font-family:inherit;color:var(--ink)}
+.copy-btn .ok{display:none}
+.copy-btn.done .ok{display:inline}.copy-btn.done .cp{display:none}
+@media(hover:none),(pointer:coarse){.cur{display:none}}
 </style>
 </head>
 <body>
@@ -1066,12 +1096,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <a class="btn primary magnetic" href="mailto:upadhyaypiyush29@gmail.com">upadhyaypiyush29@gmail.com <span class="arr">→</span></a>
       <a class="btn magnetic" href="https://www.linkedin.com/in/piyush0329" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn magnetic" href="https://github.com/piyush0329" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="btn magnetic copy-btn" type="button" data-copy="upadhyaypiyush29@gmail.com"><span class="cp">⧉ Copy email</span><span class="ok">✓ Copied</span></button>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Piyush Kumar Upadhyay</span><span>Hand-built · Hosted on Netlify</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Piyush Kumar Upadhyay</span><span>Hand-built · Hosted on GitHub Pages</span></div></footer>
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -1316,6 +1347,94 @@ $$('.stepper').forEach(el=>{
 $$('.ftabs').forEach(t=>{const box=t.parentElement;$$('button',t).forEach(b=>b.addEventListener('click',()=>{$$('button',t).forEach(x=>x.classList.toggle('on',x===b));$$('.stepper',box).forEach(st=>st.hidden=st.dataset.flow!==b.dataset.f)}))});
 })();
 
+
+/* ===== interactivity layer ===== */
+(function(){
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const PAL=['#ff7a59','#ffc15e','#3ee6c1','#9d8cff','#ff6fa8'];
+
+/* headings: word-by-word reveal */
+$$('h2.reveal').forEach(h=>{
+  if(RM)return;
+  let n=0;
+  const walk=node=>{[...node.childNodes].forEach(c=>{
+    if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();
+      parts.forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}
+        const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;i.style.transitionDelay=(n++*.07+.1)+'s';w.appendChild(i);f.appendChild(w)});
+      c.replaceWith(f)}
+    else if(c.nodeType===1&&c.tagName!=='BR'&&!c.classList.contains('grad-text'))walk(c);
+    else if(c.nodeType===1&&c.classList.contains('grad-text')){c.style.display='inline-block';c.style.transition='transform .9s cubic-bezier(.2,.8,.2,1) '+(n++*.07+.1)+'s, opacity .9s '+(n*.07)+'s';c.style.transform='translateY(40%)';c.style.opacity='0';c.dataset.gt=1}
+  })};
+  walk(h);
+  new MutationObserver(()=>{if(h.classList.contains('in'))$$('[data-gt]',h).forEach(g=>{g.style.transform='';g.style.opacity=''})}).observe(h,{attributes:true,attributeFilter:['class']});
+});
+
+/* eyebrow labels decode in */
+const GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+<>/';
+function scramble(el){const fin=el.textContent;let f=0;const tot=22;
+  const t=setInterval(()=>{f++;el.textContent=fin.split('').map((ch,i)=>{if(ch===' '||ch==='·')return ch;return i<fin.length*f/tot?ch:GL[Math.random()*GL.length|0]}).join('');if(f>=tot){clearInterval(t);el.textContent=fin}},38)}
+if(!RM){const eo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scramble(e.target);eo.unobserve(e.target)}}),{threshold:.6});$$('.eyebrow').forEach(e=>eo.observe(e))}
+
+/* card glow + tilt */
+const glowSel='.hl,.fde,.ai-item,.px,.ph-kpis.imp>div,.facts>div,.xp';
+$$(glowSel).forEach(c=>{
+  c.classList.add('glowcard');const g=document.createElement('span');g.className='gc-glow';c.prepend(g);
+  const col=getComputedStyle(c).getPropertyValue('--hc')||getComputedStyle(c).getPropertyValue('--pc');if(col.trim())c.style.setProperty('--gcol',col.trim());
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--gx',(e.clientX-r.left)+'px');c.style.setProperty('--gy',(e.clientY-r.top)+'px')});
+});
+if(!RM&&fine)$$('.hl,.fde,.ph-kpis.imp>div,.ai-item').forEach(c=>{
+  c.classList.add('tilt');const lift=c.classList.contains('hl')?-5:-3;
+  c.addEventListener('pointerenter',()=>c.classList.add('tilting'));
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(800px) rotateY(${x*9}deg) rotateX(${-y*9}deg) translateY(${lift}px)`});
+  c.addEventListener('pointerleave',()=>{c.style.transform='';setTimeout(()=>c.classList.remove('tilting'),200)});
+});
+
+/* custom cursor ring */
+if(fine&&!RM){
+  const cur=document.createElement('div');cur.className='cur';document.body.appendChild(cur);
+  let tx=-100,ty=-100,x=-100,y=-100;
+  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.add('on')},{passive:true});
+  document.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+  (function loop(){x+=(tx-x)*.2;y+=(ty-y)*.2;cur.style.transform=`translate3d(${x}px,${y}px,0)`;requestAnimationFrame(loop)})();
+  document.addEventListener('pointerover',e=>{
+    const lab=e.target.closest('.hl,.cprojects a');const int=e.target.closest('a,button,[role=button],.xp-head,.chip,input');
+    cur.classList.toggle('lbl',!!lab);cur.textContent=lab?'View':'';cur.classList.toggle('hov',!lab&&!!int);
+  });
+  addEventListener('pointerdown',()=>cur.classList.add('dn'));addEventListener('pointerup',()=>cur.classList.remove('dn'));
+}
+
+/* click burst */
+if(!RM)document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.btn,button,.chip,.cprojects a,.hl,nav a'))return;
+  for(let i=0;i<10;i++){const p=document.createElement('span');p.className='burst';p.style.background=PAL[i%5];document.body.appendChild(p);
+    const a=Math.PI*2*i/10+Math.random()*.5,d=28+Math.random()*30,sz=.5+Math.random()*.8;
+    p.animate([{transform:`translate(${e.clientX-3}px,${e.clientY-3}px) scale(${sz})`,opacity:1},{transform:`translate(${e.clientX-3+Math.cos(a)*d}px,${e.clientY-3+Math.sin(a)*d}px) scale(0)`,opacity:0}],{duration:600+Math.random()*250,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>p.remove()}
+});
+
+/* hero parallax */
+const hw=$('.hero .wrap'),h1=$('.hero h1');
+if(!RM){
+  addEventListener('scroll',()=>{const y=scrollY;if(y>innerHeight*1.2)return;hw.style.transform=`translateY(${y*.22}px)`;hw.style.opacity=Math.max(0,1-y/(innerHeight*.85))},{passive:true});
+  if(fine)$('.hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;h1.style.transform=`translate(${x*-14}px,${y*-10}px)`});
+  h1.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';
+}
+
+/* back to top with progress ring */
+const tt=document.createElement('button');tt.className='to-top';tt.setAttribute('aria-label','Back to top');
+tt.innerHTML='<svg viewBox="0 0 52 52"><defs><linearGradient id="ttg"><stop offset="0" stop-color="#ff7a59"/><stop offset=".5" stop-color="#ff6fa8"/><stop offset="1" stop-color="#9d8cff"/></linearGradient></defs><circle class="bg" cx="26" cy="26" r="24"/><circle class="fg" cx="26" cy="26" r="24"/></svg>↑';
+document.body.appendChild(tt);const fg=$('.fg',tt);
+tt.onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+const upd=()=>{const h=document.documentElement,k=h.scrollTop/(h.scrollHeight-h.clientHeight||1);fg.style.strokeDashoffset=150.8*(1-k);tt.classList.toggle('show',h.scrollTop>innerHeight*.8)};
+addEventListener('scroll',upd,{passive:true});upd();
+
+/* copy email */
+const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.appendChild(toast);
+let tto;const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tto);tto=setTimeout(()=>toast.classList.remove('show'),2000)};
+$$('.copy-btn').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.classList.add('done');say('Email copied ✓');setTimeout(()=>b.classList.remove('done'),2000)}catch(_){location.href='mailto:'+b.dataset.copy}
+}));
+})();
 </script>
 </body>
 </html>
