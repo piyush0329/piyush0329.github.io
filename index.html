@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piyush Kumar Upadhyay — Software Engineer · Full Stack · AI &amp; Automation</title>
+<meta name="description" content="Piyush Kumar Upadhyay — full-stack and forward-deployed software engineer. Ships AI assistants, automations and integrations with the teams who use them. Building bnbme's Nerve Center with Next.js, Node.js and PostgreSQL.">
+<meta property="og:title" content="Piyush Kumar Upadhyay — Software Engineer · Full Stack · AI &amp; Automation">
+<meta property="og:description" content="Full-stack engineer. Rebuilt bnbme's internal operations platform from a Node/React stack to Next.js + Supabase.">
+<meta name="theme-color" content="#0d0b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23ff7a59'/><text x='16' y='22' font-family='Georgia' font-style='italic' font-size='17' font-weight='700' fill='%230d0b14' text-anchor='middle'>P</text></svg>">
+<style>
+:root{
+  --bg:#0d0b14; --bg2:#13101d; --card:#181424; --card2:#1e1a2c; --line:#2a2440; --line2:#3a3355;
+  --ink:#f4efe6; --muted:#a59cb8; --dim:#6e6585;
+  --coral:#ff7a59; --amber:#ffc15e; --teal:#3ee6c1; --violet:#9d8cff; --pink:#ff5fa2;
+  --old:var(--amber); --new:var(--teal);
+  --grad:linear-gradient(110deg,var(--coral),var(--pink) 45%,var(--violet));
+  --serif:'Fraunces',Georgia,serif; --sans:'Manrope',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --mx:50%; --my:30%;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--coral);color:var(--bg)}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px;position:relative}
+.mono{font-family:var(--mono)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ambient */
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(600px circle at var(--mx) var(--my),rgba(157,140,255,.10),transparent 60%),
+    radial-gradient(900px 600px at 85% -10%,rgba(255,122,89,.16),transparent 60%),
+    radial-gradient(800px 600px at -10% 40%,rgba(62,230,193,.08),transparent 60%)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,nav,footer{position:relative;z-index:2}
+
+/* progress + nav */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:50}
+nav{position:sticky;top:0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(13,11,20,.78);backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:var(--serif);font-style:italic;font-size:22px;font-weight:600;text-decoration:none}
+.logo i{color:var(--coral);font-style:normal}
+nav ul{display:flex;gap:6px;list-style:none;font-size:14px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(24,20,36,.6)}
+nav ul a{display:block;text-decoration:none;color:var(--muted);padding:6px 14px;border-radius:999px;transition:all .25s}
+nav ul a:hover{color:var(--ink)}
+nav ul a.active{background:var(--ink);color:var(--bg)}
+@media(max-width:780px){nav ul{display:none}}
+
+/* hero */
+.hero{min-height:calc(100vh - 66px);display:flex;align-items:center;padding:40px 0 80px;position:relative}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{z-index:2;width:100%}
+.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--teal);
+  border:1px solid rgba(62,230,193,.3);background:rgba(62,230,193,.07);padding:7px 14px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,230,193,.6)}70%{box-shadow:0 0 0 9px rgba(62,230,193,0)}100%{box-shadow:0 0 0 0 rgba(62,230,193,0)}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,8.4vw,112px);line-height:.98;letter-spacing:-.035em;margin:26px 0 22px}
+h1 .l{display:block;overflow:hidden}
+h1 .l span{display:inline-block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .l:nth-child(2) span{animation-delay:.12s}
+h1 em{font-style:italic;font-weight:600}
+@keyframes rise{to{transform:none}}
+.rotator{font-family:var(--mono);font-size:clamp(14px,1.6vw,17px);color:var(--muted);margin-bottom:18px;min-height:1.6em}
+.rotator b{color:var(--coral);font-weight:500}
+.rotator .caret{display:inline-block;width:9px;height:1.1em;background:var(--coral);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{font-size:clamp(17px,1.8vw,20px);color:var(--muted);max-width:680px}
+.lead strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-size:14.5px;font-weight:600;text-decoration:none;border:1px solid var(--line2);background:rgba(24,20,36,.7);transition:border-color .25s,background .25s;will-change:transform}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--coral);color:#1a0d08;border-color:var(--coral)}
+.btn.primary:hover{background:#ff9478}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.2em;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2}
+.scroll-hint i{width:1px;height:42px;background:linear-gradient(var(--coral),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* stat band */
+.band{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.stat{background:rgba(24,20,36,.75);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.stat b{display:block;font-family:var(--serif);font-size:40px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.stat:nth-child(1) b{color:var(--coral)} .stat:nth-child(2) b{color:var(--amber)} .stat:nth-child(3) b{color:var(--teal)} .stat:nth-child(4) b{color:var(--violet)}
+.stat span{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:780px){.band{grid-template-columns:1fr 1fr}}
+
+/* sections */
+section{padding:120px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--coral);letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--coral)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.4vw,64px);letter-spacing:-.03em;line-height:1.04;margin-bottom:18px}
+h2 em{font-style:italic;font-weight:600}
+.sub{color:var(--muted);max-width:640px;margin-bottom:56px;font-size:17px}
+
+/* experience timeline */
+.timeline{position:relative;padding-left:56px}
+.timeline .rail{position:absolute;left:18px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline .rail i{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--coral),var(--violet));border-radius:2px}
+.xp{position:relative;margin-bottom:28px}
+.xp .node{position:absolute;left:-49px;top:28px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);display:grid;place-items:center;transition:all .4s}
+.xp .node::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--line2);transition:all .4s}
+.xp.lit .node{border-color:var(--coral)} .xp.lit .node::after{background:var(--coral);box-shadow:0 0 14px var(--coral)}
+.xp-card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:border-color .3s}
+.xp-card:hover{border-color:var(--line2)}
+.xp-head{display:flex;align-items:center;gap:20px;padding:26px 28px;cursor:pointer;user-select:none}
+.xp-logo{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:24px;font-weight:600;flex:none}
+.xp-meta{flex:1;min-width:0}
+.xp-meta h3{font-family:var(--serif);font-weight:600;font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em;line-height:1.2}
+.xp-meta .role{color:var(--muted);font-size:14.5px}
+.xp-when{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.xp-when .now{display:inline-flex;align-items:center;gap:6px;color:var(--teal)}
+.xp-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;flex:none;transition:transform .4s,background .3s;font-size:18px;color:var(--muted)}
+.xp.open .xp-toggle{transform:rotate(45deg);background:var(--card2)}
+.xp-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.xp.open .xp-body{grid-template-rows:1fr}
+.xp-body>div{overflow:hidden}
+.xp-inner{padding:0 28px 28px;border-top:1px solid var(--line);margin:0 28px;padding:24px 0 28px}
+.xp-kpis{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.xp-kpis span{font-size:13px;padding:7px 13px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.xp-kpis b{font-family:var(--mono);font-weight:500;margin-right:4px}
+.xp ul{list-style:none;display:grid;gap:11px}
+.xp li{position:relative;padding-left:24px;color:#d4ccdf;font-size:15.5px}
+.xp li::before{content:"✦";position:absolute;left:0;top:1px;font-size:12px;color:var(--coral)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.tag{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line2);padding:4px 10px;border-radius:999px;transition:all .2s}
+.tag:hover{color:var(--ink);border-color:var(--coral)}
+@media(max-width:640px){.timeline{padding-left:0}.timeline .rail,.xp .node{display:none}.xp-head{flex-wrap:wrap;padding:20px}.xp-when{text-align:left;order:3;width:100%}.xp-inner{margin:0 20px}}
+
+/* case study */
+.case{background:linear-gradient(180deg,transparent,rgba(24,20,36,.6) 15%,rgba(24,20,36,.6) 85%,transparent)}
+.switch{display:inline-flex;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-bottom:26px;position:relative}
+.switch button{position:relative;z-index:1;background:none;border:0;color:var(--muted);font:600 14px var(--sans);padding:10px 22px;border-radius:999px;cursor:pointer;transition:color .3s}
+.switch button.on{color:#140f0a}
+.switch .pill{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;transition:all .45s cubic-bezier(.2,.8,.2,1);background:var(--old)}
+.phase-stage{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+@media(max-width:900px){.phase-stage{grid-template-columns:1fr}}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;position:relative;overflow:hidden}
+.phase::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--pc)}
+.phase .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:var(--pc);filter:blur(120px);opacity:.12;right:-160px;top:-160px;transition:background .5s}
+.phase .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pc)}
+.phase h3{font-family:var(--serif);font-weight:600;font-size:32px;letter-spacing:-.02em;margin:8px 0 6px}
+.phase .period{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-bottom:22px}
+.phase ul{list-style:none;display:grid;gap:12px;position:relative}
+.phase li{padding-left:22px;position:relative;color:#d4ccdf;font-size:15px;opacity:0;transform:translateX(-10px);animation:slideIn .5s forwards}
+.phase li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:3px;background:var(--pc)}
+@keyframes slideIn{to{opacity:1;transform:none}}
+.arch{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column}
+.arch h4{font-size:15px;font-weight:600;margin-bottom:2px}
+.arch p{font-size:13px;color:var(--muted);margin-bottom:10px}
+.arch svg{width:100%;flex:1;min-height:300px}
+.flow{stroke-dasharray:5 7;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.anode rect{transition:all .3s}
+.anode:hover rect{stroke:var(--coral)}
+
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 22px}
+.metric{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;overflow:hidden;transition:transform .3s,border-color .3s}
+.metric:hover{transform:translateY(-4px);border-color:var(--mc)}
+.metric::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:var(--mc);opacity:.10;filter:blur(20px);transition:opacity .3s}
+.metric:hover::after{opacity:.3}
+.metric b{display:block;font-family:var(--serif);font-weight:600;font-size:40px;letter-spacing:-.02em;line-height:1;color:var(--mc)}
+.metric span{display:block;font-size:14px;margin-top:10px;font-weight:600}
+.metric small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:4px}
+@media(max-width:900px){.metrics{grid-template-columns:1fr 1fr}}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;margin-bottom:22px}
+.panel h4{font-size:17px;font-weight:700;margin-bottom:4px}
+.panel .note{font-size:13.5px;color:var(--muted);margin-bottom:22px}
+.legend{display:flex;gap:20px;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:18px;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;align-items:end;height:240px;border-bottom:1px solid var(--line2);position:relative}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative;cursor:default}
+.col .seg{width:100%;transition:height 1.1s cubic-bezier(.2,.8,.2,1),filter .2s}
+.col .seg.o{background:linear-gradient(180deg,#ffd38a,var(--old))} .col .seg.n{background:linear-gradient(180deg,#8af5dc,var(--new))}
+.col .seg:first-of-type{border-radius:8px 8px 0 0}
+.col:hover .seg{filter:brightness(1.15)}
+.col .tot{font-family:var(--mono);font-size:12px;text-align:center;margin-bottom:8px;color:var(--ink)}
+.tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,6px);background:var(--ink);color:var(--bg);font-size:12px;padding:8px 11px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:all .2s;font-weight:600;z-index:3}
+.col:hover .tip{opacity:1;transform:translate(-50%,0)}
+.xl{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:10px;font-family:var(--mono);font-size:11.5px;color:var(--dim);text-align:center}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.bar{margin-bottom:16px}
+.bar .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.bar .top span:last-child{font-family:var(--mono);color:var(--muted);font-size:12.5px}
+.bar .btrack{height:10px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bar .fill{height:100%;border-radius:6px;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.integr{display:flex;flex-wrap:wrap;gap:9px}
+.integr span{font-size:13.5px;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;color:#d4ccdf;background:var(--bg2);transition:all .25s;cursor:default}
+.integr span:hover{background:var(--violet);color:var(--bg);border-color:var(--violet);transform:translateY(-2px)}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{font:600 13px var(--sans);color:var(--muted);background:var(--bg2);border:1px solid var(--line2);padding:8px 16px;border-radius:999px;cursor:pointer;transition:all .25s}
+.filters button:hover{color:var(--ink)}
+.filters button.on{background:var(--coral);border-color:var(--coral);color:#1a0d08}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mod{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg2);transition:opacity .35s,transform .35s,border-color .25s;position:relative;overflow:hidden}
+.mod:hover{border-color:var(--mc,var(--coral))}
+.mod.hide{display:none}
+.mod .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mc)}
+.mod h5{font-size:16px;font-weight:700;margin:6px 0 6px}
+.mod p{font-size:13.5px;color:var(--muted);line-height:1.55}
+@media(max-width:900px){.modules{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.modules{grid-template-columns:1fr}}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1200px}
+@media(max-width:900px){.projects{grid-template-columns:1fr}}
+.proj{position:relative;border-radius:26px;padding:1px;background:var(--line);transform-style:preserve-3d;transition:transform .15s ease-out;cursor:pointer;min-height:440px}
+.proj::before{content:"";position:absolute;inset:0;border-radius:26px;padding:1px;background:radial-gradient(400px circle at var(--px,50%) var(--py,50%),var(--pc),transparent 50%);opacity:0;transition:opacity .3s}
+.proj:hover::before{opacity:1}
+.proj-in{position:relative;height:100%;border-radius:25px;background:var(--card);padding:28px;display:flex;flex-direction:column;overflow:hidden}
+.proj-in::after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--pc) 14%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.proj:hover .proj-in::after{opacity:1}
+.proj .art{height:120px;border-radius:16px;margin-bottom:22px;position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.proj .dom{font-family:var(--mono);font-size:11.5px;color:var(--pc);text-transform:uppercase;letter-spacing:.08em}
+.proj h3{font-family:var(--serif);font-weight:600;font-size:28px;letter-spacing:-.02em;margin:6px 0 2px}
+.proj .what{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.proj .big{margin-top:auto;display:flex;align-items:baseline;gap:10px;padding-top:18px;border-top:1px dashed var(--line2)}
+.proj .big b{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--pc);line-height:1}
+.proj .big span{font-size:13px;color:var(--muted)}
+.proj .more{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:14px;display:flex;align-items:center;gap:6px}
+.proj:hover .more{color:var(--ink)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(8,6,14,.7);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.show{opacity:1;pointer-events:auto}
+.modal-card{width:min(640px,100%);max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--line2);border-radius:26px;padding:34px;transform:translateY(20px) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.2,1);position:relative}
+.modal.show .modal-card{transform:none}
+.modal-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--pc);border-radius:26px 26px 0 0}
+.modal-card h3{font-family:var(--serif);font-size:32px;font-weight:600;letter-spacing:-.02em;margin:6px 0 14px}
+.modal-card ul{list-style:none;display:grid;gap:12px;margin:6px 0 4px}
+.modal-card li{padding-left:22px;position:relative;color:#d4ccdf}
+.modal-card li::before{content:"✦";position:absolute;left:0;color:var(--pc);font-size:12px;top:3px}
+.close{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);font-size:18px;cursor:pointer}
+.close:hover{border-color:var(--coral)}
+
+/* skills marquee */
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);margin-bottom:14px}
+.track{display:flex;gap:12px;width:max-content;animation:scroll 40s linear infinite}
+.marquee.rev .track{animation-direction:reverse;animation-duration:46s}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.chip{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;padding:14px 22px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap;transition:all .25s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--cc)}
+.chip:hover{border-color:var(--cc);transform:translateY(-3px)}
+.skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.sk{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
+.sk h4{font-family:var(--mono);font-size:12px;color:var(--cc);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;font-weight:500}
+.sk .tags{margin-top:0}
+.sk .tag{color:#d4ccdf}
+@media(max-width:900px){.skillgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.skillgrid{grid-template-columns:1fr}}
+
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:780px){.edu{grid-template-columns:1fr}}
+.edu .panel{margin:0}
+.edu .panel p{color:var(--muted);font-size:15px}
+.edu .badge{font-family:var(--serif);font-style:italic;font-size:46px;line-height:1;margin-bottom:14px}
+
+/* contact */
+.contact{text-align:center;padding:150px 0 130px;overflow:hidden}
+.contact h2{font-size:clamp(48px,9vw,120px)}
+.contact .cta{justify-content:center}
+.contact .ring{position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--line);pointer-events:none}
+.contact .ring:nth-child(2){width:600px;height:600px}
+.contact .ring:nth-child(3){width:1200px;height:1200px}
+footer{border-top:1px solid var(--line);padding:28px 0;font-family:var(--mono);font-size:12px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.proj.reveal.in{transition:transform .15s ease-out,opacity .8s}
+.metric.reveal.in{transition:transform .3s,border-color .3s,opacity .8s}
+.metric.reveal.in:hover{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  h1 .l span{transform:none}
+  .phase li{opacity:1;transform:none}
+}
+
+/* project explorer */
+.pov{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.pov div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.pov b{display:block;font-family:var(--serif);font-size:36px;font-weight:600;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pov span{font-size:13px;color:var(--muted)}
+@media(max-width:780px){.pov{grid-template-columns:1fr 1fr}}
+.gantt{position:relative;padding-bottom:26px}
+.g-row{position:relative;z-index:1;display:grid;grid-template-columns:130px 1fr;align-items:center;gap:14px;height:38px}
+.g-row .g-name{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-track{position:relative;height:100%;border-left:1px solid var(--line)}
+.g-bar{position:absolute;top:9px;height:20px;border-radius:999px;background:var(--gc);cursor:pointer;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .2s,box-shadow .2s}
+.gantt.in .g-bar{transform:scaleX(1)}
+.g-bar:hover{filter:brightness(1.15);box-shadow:0 0 0 3px color-mix(in srgb,var(--gc) 30%,transparent)}
+.g-bar.thin{opacity:.45}
+.g-bar .tip{bottom:calc(100% + 8px)}
+.g-bar:hover .tip{opacity:1;transform:translate(-50%,0)}
+.g-axis{z-index:0;position:absolute;left:144px;right:0;bottom:0;height:22px}
+.g-axis span{position:absolute;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:var(--dim)}
+.g-axis span::before{content:"";position:absolute;left:50%;bottom:20px;width:1px;height:var(--gh,200px);background:var(--line);opacity:.5}
+@media(max-width:640px){.g-row{grid-template-columns:86px 1fr}.g-axis{left:100px}.g-row .g-name{font-size:12px}}
+
+.explorer{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+@media(max-width:900px){.explorer{grid-template-columns:1fr}}
+.ptabs{display:flex;flex-direction:column;gap:8px;position:sticky;top:86px}
+@media(max-width:900px){.ptabs{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}}
+.ptab{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;flex:none}
+.ptab::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pc);transform:scaleY(0);transition:transform .3s}
+.ptab:hover{border-color:var(--line2);transform:translateX(3px)}
+.ptab.on{border-color:var(--pc);background:var(--card2)}
+.ptab.on::before{transform:scaleY(1)}
+.ptab .pl{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--pc);color:#140f0a;font-family:var(--serif);font-style:italic;font-weight:600;font-size:18px;flex:none}
+.ptab b{display:block;font-size:14.5px;line-height:1.2}
+.ptab small{display:block;font-size:12px;color:var(--muted)}
+.pview{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px;position:relative;overflow:hidden;min-height:600px}
+.pview::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--pc)}
+.pview .glow{position:absolute;width:480px;height:480px;border-radius:50%;background:var(--pc);filter:blur(140px);opacity:.05;right:-260px;top:-300px;pointer-events:none}
+.pview.swap>*{animation:pfade .5s cubic-bezier(.2,.8,.2,1) both}
+.pview.swap>*:nth-child(3){animation-delay:.05s}.pview.swap>*:nth-child(4){animation-delay:.1s}.pview.swap>*:nth-child(5){animation-delay:.15s}.pview.swap>*:nth-child(6){animation-delay:.2s}.pview.swap>*:nth-child(n+7){animation-delay:.25s}
+@keyframes pfade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ph-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;position:relative}
+.ph-top .dom{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pc)}
+.ph-top h3{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;line-height:1.05;margin:6px 0 6px}
+.ph-top .tagline{color:var(--muted);max-width:560px}
+.ph-meta{display:flex;flex-direction:column;gap:6px;align-items:flex-end;font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right}
+.ph-meta span{border:1px solid var(--line2);border-radius:999px;padding:5px 11px;background:var(--bg2)}
+@media(max-width:640px){.ph-meta{align-items:flex-start;text-align:left}.pview{padding:24px}}
+.ph-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0;position:relative}
+.ph-kpis div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ph-kpis b{display:block;font-family:var(--serif);font-size:30px;font-weight:600;color:var(--pc);line-height:1}
+.ph-kpis span{display:block;font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.35}
+@media(max-width:700px){.ph-kpis{grid-template-columns:1fr 1fr}}
+.ph-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;position:relative}
+@media(max-width:1000px){.ph-grid{grid-template-columns:1fr}}
+.ph-h{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.ph-list{list-style:none;display:grid;gap:11px}
+.ph-list li{position:relative;padding-left:22px;color:#d4ccdf;font-size:15px}
+.ph-list li::before{content:"✦";position:absolute;left:0;top:2px;font-size:11px;color:var(--pc)}
+.ph-side{display:flex;flex-direction:column;gap:20px}
+.ph-box{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.mchart{display:flex;align-items:flex-end;gap:8px;height:130px;border-bottom:1px solid var(--line2)}
+.mchart .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.mchart .s{width:100%;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.mchart .s:first-of-type{border-radius:6px 6px 0 0}
+.mchart .c:hover .tip{opacity:1;transform:translate(-50%,0)}
+.mchart .c .v{font-family:var(--mono);font-size:10.5px;text-align:center;color:var(--muted);margin-bottom:4px}
+.mlab{display:flex;gap:8px;margin-top:6px}
+.mlab span{flex:1;text-align:center;font-family:var(--mono);font-size:10px;color:var(--dim)}
+.mleg{display:flex;gap:14px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:12px}
+.mleg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.hb{margin-bottom:10px}
+.hb .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.hb .t span:last-child{font-family:var(--mono);color:var(--muted);font-size:11.5px}
+.hb .k{height:7px;background:var(--bg);border-radius:4px;overflow:hidden}
+.hb .k i{display:block;height:100%;width:0;background:var(--pc);border-radius:4px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.steps button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--muted);font:600 13px var(--mono);cursor:pointer;transition:all .25s}
+.steps button.done{border-color:var(--pc);color:var(--pc)}
+.steps button.on{background:var(--pc);color:#140f0a;border-color:var(--pc);transform:scale(1.1)}
+.step-info{min-height:62px}
+.step-info b{display:block;font-size:15px;margin-bottom:2px}
+.step-info span{font-size:13.5px;color:var(--muted)}
+.chips2{display:flex;flex-wrap:wrap;gap:7px}
+.chips2 span{font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);color:#d4ccdf;transition:all .2s;cursor:default}
+.chips2 span:hover{background:var(--pc);color:#140f0a;border-color:var(--pc)}
+.ph-foot{margin-top:24px;padding-top:20px;border-top:1px dashed var(--line2);position:relative}
+.ph-note{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:14px}
+
+/* highlights */
+.hl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.hl-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hl-grid{grid-template-columns:1fr}}
+.hl{position:relative;display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;overflow:hidden;transition:transform .3s,border-color .3s}
+.hl::after{content:"";position:absolute;right:-50px;top:-50px;width:150px;height:150px;border-radius:50%;background:var(--hc);opacity:.08;filter:blur(24px);transition:opacity .3s}
+.hl.reveal.in:hover{transform:translateY(-5px);border-color:var(--hc)}
+.hl:hover::after{opacity:.28}
+.hl-i{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--hc);color:#140f0a;font-size:20px;font-weight:700;margin-bottom:16px}
+.hl h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.2;letter-spacing:-.01em;margin-bottom:8px}
+.hl p{font-size:14.5px;color:var(--muted);margin-bottom:16px}
+.hl-go{margin-top:auto;font-family:var(--mono);font-size:12px;color:var(--hc)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2)}
+.facts div{padding:16px 20px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.facts b{font-size:14.5px;font-weight:600}
+@media(max-width:900px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* project index */
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.pstats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.pstats b{display:block;font-family:var(--serif);font-size:36px;font-weight:600;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pstats span{font-size:13px;color:var(--muted)}
+@media(max-width:780px){.pstats{grid-template-columns:1fr 1fr}}
+.pindex{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.pcard{grid-column:span 1;position:relative;display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;overflow:hidden;transition:transform .3s,border-color .3s}
+.pcard::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--pc)}
+.pcard.reveal.in:hover{transform:translateY(-5px);border-color:var(--pc)}
+.pcard.feat{grid-column:span 5;padding:28px}
+@media(min-width:901px){.pcard.feat{grid-column:span 5}.pindex{grid-template-columns:repeat(10,1fr)}.pcard{grid-column:span 2}.pcard.feat{grid-column:span 5}}
+@media(max-width:900px){.pindex{grid-template-columns:1fr 1fr}.pcard,.pcard.feat{grid-column:span 1}.pcard.feat{grid-column:span 2}}
+@media(max-width:560px){.pindex{grid-template-columns:1fr}.pcard.feat{grid-column:span 1}}
+.pcard .dom{font-family:var(--mono);font-size:11px;color:var(--pc);text-transform:uppercase;letter-spacing:.08em}
+.pcard h3{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:-.01em;margin:6px 0 6px}
+.pcard.feat h3{font-size:32px}
+.pcard p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.pcard.feat p{font-size:15px;max-width:460px}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pk span{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line2)}
+.pcard .go{margin-top:auto;font-family:var(--mono);font-size:11.5px;color:var(--dim);transition:color .2s}
+.pcard:hover .go{color:var(--pc)}
+.badge-live{position:absolute;top:22px;right:22px;display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;color:var(--teal);border:1px solid rgba(62,230,193,.3);background:rgba(62,230,193,.07);padding:4px 10px;border-radius:999px}
+
+/* journey */
+.journey{display:grid;grid-template-columns:repeat(7,1fr);position:relative;margin:10px 0 22px}
+.journey::before{content:"";position:absolute;left:7%;right:7%;top:19px;height:2px;background:var(--line2)}
+.journey .jfill{position:absolute;left:7%;top:19px;height:2px;background:linear-gradient(90deg,var(--old),var(--new));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.jm{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--muted);font:600 13px var(--sans);cursor:pointer}
+.jm i{width:40px;height:40px;border-radius:50%;border:2px solid var(--line2);background:var(--card);display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:11px;transition:all .3s}
+.jm.past i{border-color:var(--jc)}
+.jm.on i{background:var(--jc);border-color:var(--jc);color:#140f0a;transform:scale(1.15);box-shadow:0 0 0 6px color-mix(in srgb,var(--jc) 20%,transparent)}
+.jm.on{color:var(--ink)}
+.jdetail{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-height:150px}
+.jdetail .jt{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.jdetail .jt b{font-family:var(--serif);font-size:22px;font-weight:600}
+.jdetail .jt span{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:999px;color:#140f0a;background:var(--jc)}
+.jdetail ul{list-style:none;display:grid;gap:8px}
+.jdetail li{position:relative;padding-left:20px;color:#d4ccdf;font-size:14.5px;animation:slideIn .4s both}
+.jdetail li::before{content:"✦";position:absolute;left:0;top:2px;font-size:11px;color:var(--jc)}
+@media(max-width:640px){.jm{font-size:11px}.jm i{width:32px;height:32px;font-size:10px}.journey::before,.journey .jfill{top:15px}}
+
+/* website mock */
+.web-stage{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin-bottom:8px}
+@media(max-width:900px){.web-stage{grid-template-columns:1fr}}
+.browser{background:var(--card);border:1px solid var(--line2);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(62,230,193,.25)}
+.bbar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.bbar i{width:11px;height:11px;border-radius:50%;background:var(--line2)}
+.bbar i:nth-child(1){background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.url{margin-left:12px;flex:1;font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bview{height:330px;padding:20px;position:relative;background:#f6f1ea;color:#1d1a22;overflow:hidden}
+.bview>*{animation:pfade .45s cubic-bezier(.2,.8,.2,1) both}
+.wk{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:22px;margin-bottom:12px;letter-spacing:-.01em}
+.wsearch{display:flex;gap:8px;background:#fff;border-radius:999px;padding:8px;box-shadow:0 6px 20px rgba(0,0,0,.08);margin-bottom:14px}
+.wsearch span{flex:1;font-size:12px;padding:6px 10px;border-right:1px solid #eee;color:#555}
+.wsearch em{font-style:normal;background:#1d1a22;color:#fff;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700}
+.wgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.wcard{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.wcard .im{height:70px;background:linear-gradient(135deg,#ffcfb8,#c9bfff)}
+.wcard:nth-child(2) .im{background:linear-gradient(135deg,#aef3e2,#ffe0a3)}
+.wcard:nth-child(3) .im{background:linear-gradient(135deg,#ffc2d9,#b9ddff)}
+.wcard div{padding:8px;font-size:11px}
+.wcard b{display:block;font-size:12px}
+.wmap{position:absolute;right:20px;bottom:20px;width:120px;height:90px;border-radius:12px;background:repeating-linear-gradient(45deg,#e3ecdf 0 8px,#dbe6d6 8px 16px);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.wmap i{position:absolute;width:12px;height:12px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ff7a59}
+.wprop{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;height:100%}
+.wprop .im{border-radius:14px;background:linear-gradient(135deg,#ffcfb8,#c9bfff)}
+.wbox{background:#fff;border-radius:14px;padding:14px;box-shadow:0 6px 20px rgba(0,0,0,.08);font-size:12px}
+.wbox .pr{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:600}
+.wbox .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0ebe4}
+.wbtn{margin-top:10px;background:#ff7a59;color:#1a0d08;border-radius:10px;padding:9px;text-align:center;font-weight:700;font-size:12px}
+.wcal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:8px 0}
+.wcal i{height:16px;border-radius:4px;background:#efe9e1}
+.wcal i.s{background:#3ee6c1}.wcal i.b{background:#ddd;opacity:.5}
+.wok{display:grid;place-items:center;text-align:center;height:100%}
+.wok .tick{width:64px;height:64px;border-radius:50%;background:#3ee6c1;display:grid;place-items:center;font-size:30px;margin:0 auto 12px;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
+.wstep{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;color:var(--ink);font:inherit;cursor:pointer;transition:all .25s}
+.wstep:hover{border-color:var(--line2)}
+.wstep i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted);transition:all .25s}
+.wstep b{display:block;font-size:14.5px}
+.wstep span{display:block;font-size:12.5px;color:var(--muted)}
+.wstep.on{border-color:var(--teal);background:var(--card2)}
+.wstep.on i{background:var(--teal);border-color:var(--teal);color:#0d0b14}
+.bnote{font-size:11.5px;color:var(--dim);padding:10px 16px;border-top:1px solid var(--line);background:var(--bg2)}
+
+/* tiered project list */
+.px{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px;margin-top:22px;overflow:hidden}
+.px::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--pc)}
+.px.t2{padding:28px}
+.px-head{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.px-num{font-family:var(--serif);font-style:italic;font-size:54px;line-height:.9;color:var(--pc);opacity:.9;flex:none}
+.px.t2 .px-num{font-size:44px}
+.px-title{flex:1;min-width:260px}
+.px .dom{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--pc)}
+.px h3{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;line-height:1.05;margin:6px 0 8px}
+.px.t2 h3{font-size:clamp(26px,3.2vw,34px)}
+.px .tagline{color:var(--muted);max-width:640px}
+.px-meta{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.px-meta>span:not(.badge-live){font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:5px 11px;background:var(--bg2)}
+.px-meta .badge-live{position:static}
+.px-meta.row{flex-direction:row;flex-wrap:wrap;align-items:center;margin:12px 0}
+@media(max-width:700px){.px-meta{flex-direction:row;flex-wrap:wrap;align-items:center}.px{padding:22px}}
+.px .ph-kpis{margin:24px 0}
+.px .switch{margin-bottom:18px}
+.px-foot{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;margin-top:24px;padding-top:22px;border-top:1px dashed var(--line2)}
+.px-foot.one{grid-template-columns:1fr}
+@media(max-width:900px){.px-foot{grid-template-columns:1fr}}
+.px .ph-grid{margin-top:4px}
+.px-small{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+@media(max-width:900px){.px-small{grid-template-columns:1fr}}
+.px.t3{margin:0;padding:24px;display:flex;flex-direction:column}
+.px.t3 .px-num{font-size:34px;margin-bottom:8px}
+.px.t3 h3{font-size:26px}
+.px.t3 .tagline{font-size:14px}
+.px.t3 .ph-list li{font-size:14px}
+.px.t3 .tags{margin-top:auto;padding-top:16px}
+.mini-k{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.mini-k b{font-family:var(--serif);font-size:28px;color:var(--pc);line-height:1}
+.mini-k span{font-size:13px;color:var(--muted)}
+.px .phase-stage .phase{background:var(--bg2)}
+.px .arch{background:var(--bg2)}
+.wpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.wpills button{font:600 12.5px var(--sans);padding:7px 13px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);color:var(--muted);cursor:pointer;transition:all .25s}
+.wpills button.on{background:var(--teal);border-color:var(--teal);color:#0d0b14}
+.px .bview{height:250px}
+.px .wgrid{grid-template-columns:1fr 1fr}
+.px .wgrid .wcard:nth-child(3){display:none}
+.px .wmap{width:96px;height:72px}
+.stepper .steps{margin-bottom:14px}
+.stepper .step-info{min-height:70px}
+.px{scroll-margin-top:90px}
+
+.career .ctrack{display:flex;gap:4px;height:58px;border-radius:16px;overflow:hidden}
+.cseg{display:flex;flex-direction:column;justify-content:center;padding:0 18px;color:#140f0a;min-width:0}
+.cseg b{font-size:15px}.cseg span{font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cseg.hs{background:linear-gradient(90deg,var(--violet),#c7bcff)}
+.cseg.bb{background:linear-gradient(90deg,var(--coral),var(--amber))}
+.cprojects{display:flex;gap:4px;margin-top:12px}
+.cprojects>div{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;min-width:0}
+.cprojects a{text-decoration:none;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);display:inline-flex;align-items:center;gap:7px;transition:all .2s}
+.cprojects a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc)}
+.cprojects a:hover{border-color:var(--pc);transform:translateY(-2px)}
+@media(max-width:700px){.career .ctrack,.cprojects{flex-direction:column;height:auto}.cseg{padding:12px 16px;flex:none!important}.cprojects>div{flex:none!important}.cprojects>div+div{margin-top:8px}}
+.grp{display:flex;align-items:center;gap:16px;margin:56px 0 4px}
+.grp .gname{font-family:var(--serif);font-style:italic;font-size:28px;font-weight:600;color:var(--gc)}
+.grp .gline{flex:1;height:1px;background:linear-gradient(90deg,var(--gc),transparent);opacity:.6}
+.grp .gmeta{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.px-small.two{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.px-small.two{grid-template-columns:1fr}}
+.px-small.one{grid-template-columns:1fr;margin-bottom:0}
+.cplain{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px dashed var(--line2);color:var(--muted);display:inline-flex;align-items:center;gap:7px}
+.cplain::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc)}
+.ph-kpis.k3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.ph-kpis.k3{grid-template-columns:1fr}}
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+.ftabs button{font:600 12.5px var(--sans);padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.ftabs button:hover{color:var(--text,#fff);border-color:var(--amber)}
+.ftabs button.on{background:var(--amber);border-color:var(--amber);color:#140f0a}
+.stepper[hidden]{display:none}
+.ph-kpis.imp b{font-size:22px;line-height:1.15}
+@media(max-width:700px){.ph-kpis.imp b{font-size:17px}.ph-kpis.imp div{padding:13px}}
+.px-hl{position:relative;margin:0 0 26px;padding:16px 20px 16px 22px;border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 12%,transparent),transparent 70%);border-left:3px solid var(--pc)}
+.px-hl span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--pc)}
+.px-hl p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--text,#ece8f5)}
+.fde-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+@media(max-width:1000px){.fde-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.fde-grid{grid-template-columns:1fr}}
+.fde{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;overflow:hidden}
+.fde::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--hc)}
+.fde-n{font-family:var(--mono);font-size:12px;color:var(--hc)}
+.fde h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:8px 0}
+.fde p{font-size:14px;color:var(--muted);line-height:1.55}
+.ai-board{margin-top:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--violet) 10%,var(--card)),var(--card));padding:24px}
+.ai-head{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:aip 1.8s infinite}
+@keyframes aip{50%{opacity:.35}}
+.ai-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:800px){.ai-list{grid-template-columns:1fr}}
+.ai-item{display:flex;gap:14px;padding:16px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);transition:border-color .25s,transform .25s}
+.ai-item:hover{border-color:var(--line2);transform:translateY(-2px)}
+.ai-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--hc) 18%,transparent);color:var(--hc);font-size:18px}
+.ai-item h4{font-size:15.5px;font-weight:700;margin-bottom:4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ai-tag{font-family:var(--mono);font-size:10.5px;font-weight:500;padding:3px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.ai-item p{font-size:13.5px;color:var(--muted);line-height:1.55}
+@media(prefers-reduced-motion:reduce){.ai-dot{animation:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="ambient"></div>
+<div class="grain"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">piyush<i>.</i></a>
+    <ul>
+      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#ai">AI &amp; Automation</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="status"><span class="dot"></span> Software Engineer @ bnbme · Full stack · Forward deployed · Dehradun, India</span>
+    <h1><span class="l"><span>Piyush Kumar</span></span><span class="l"><span><em class="grad-text">Upadhyay</em></span></span></h1>
+    <div class="rotator" aria-live="polite">&gt; I build <b id="rot">operations platforms</b><span class="caret"></span></div>
+    <p class="lead">Software engineer with <strong>3 years</strong> shipping production web apps across <strong>FinTech, EdTech and PropTech</strong>. I work across the stack, from React and Next.js interfaces to Node.js services, PostgreSQL schemas and the integrations in between. At bnbme I'm rebuilding the company's internal operations platform, the <strong>Nerve Center</strong>, and I work the way a <strong>forward-deployed engineer</strong> does: close to the teams who use it, turning their problems into shipped features, <strong>AI assistants and automations</strong>.</p>
+    <div class="cta">
+      <a class="btn primary magnetic" href="#projects">See my projects <span class="arr">→</span></a>
+      <a class="btn magnetic" href="mailto:upadhyaypiyush29@gmail.com">Email me</a>
+      <a class="btn magnetic" href="https://www.linkedin.com/in/piyush0329" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn magnetic" href="https://github.com/piyush0329" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="band">
+      <div class="stat"><b data-count="3" data-suffix=" yrs">0</b><span>Professional experience</span></div>
+      <div class="stat"><b data-count="10" data-suffix="+">0</b><span>Products shipped, 2 live at bnbme</span></div>
+      <div class="stat"><b data-count="10" data-suffix="+">0</b><span>Third-party integrations built</span></div>
+      <div class="stat"><b data-count="2" data-suffix="×">0</b><span>HashStudioz Spotlight Winner</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL<i></i></div>
+</header>
+
+<section id="highlights">
+  <div class="wrap">
+    <div class="eyebrow reveal">01 · At a glance</div>
+    <h2 class="reveal">Why teams <em>hire me</em></h2>
+    <p class="sub reveal">The short version for busy readers. Each point links to the work behind it.</p>
+    <div class="hl-grid">
+      <a class="hl reveal" href="#p-nerve" style="--hc:var(--coral)"><span class="hl-i">⟳</span><h3>Rebuilt a live platform without stopping the business</h3><p>Moved bnbme's operations platform to Next.js + Supabase while keeping the legacy system running. 39 modules are now on the new stack.</p><span class="hl-go">Nerve Center →</span></a>
+      <a class="hl reveal" href="#p-web" style="--hc:var(--teal)"><span class="hl-i">↗</span><h3>Launched a revenue-facing website</h3><p>bnbmehomes.com takes direct bookings with online payment, live prices and SEO landing pages, all synced with operations.</p><span class="hl-go">bnbmehomes.com →</span></a>
+      <a class="hl reveal" href="#p-servup" style="--hc:var(--amber)"><span class="hl-i">◆</span><h3>Takes features from zero to production</h3><p>Covers UI, APIs, database, integrations and deployment. Set up the ServUp backend from an empty repo.</p><span class="hl-go">ServUp →</span></a>
+      <a class="hl reveal" href="#p-vidysea" style="--hc:var(--violet)"><span class="hl-i">✦</span><h3>AI features in production</h3><p>AWS Bedrock student reports, a LangGraph natural-language query interface, and an AI guest-messaging bot wired to live bookings.</p><span class="hl-go">VIDYSEA →</span></a>
+      <a class="hl reveal" href="#p-bimapay" style="--hc:var(--pink)"><span class="hl-i">₹</span><h3>Trusted with money flows</h3><p>Loan and insurance onboarding, Stripe subscriptions, online payments, receivables, payouts and multi-country VAT.</p><span class="hl-go">BIMAPAY →</span></a>
+      <a class="hl reveal" href="#experience" style="--hc:var(--teal)"><span class="hl-i">★</span><h3>Recognised for ownership</h3><p>Two-time HashStudioz Spotlight Winner (Q2 2024, H2 2025). Works directly with revenue, finance and ops teams.</p><span class="hl-go">Experience →</span></a>
+    </div>
+    <div class="facts reveal">
+      <div><span>Open to</span><b>Full stack · Forward Deployed · AI Engineer</b></div>
+      <div><span>Experience</span><b>3 years · FinTech, EdTech, PropTech, Travel</b></div>
+      <div><span>Core stack</span><b>React · Next.js · Node.js · PostgreSQL</b></div>
+      <div><span>Based in</span><b>Dehradun, India</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <div class="eyebrow reveal">02 · AI &amp; Automation</div>
+    <h2 class="reveal">Forward deployed, <em>AI in hand</em></h2>
+    <p class="sub reveal">I work next to the people who use what I build: sit with the team, find the work that eats their day, and ship the integration, automation or AI assistant that takes it off their plate.</p>
+
+    <div class="fde-grid">
+      <div class="fde reveal" style="--hc:var(--coral)"><span class="fde-n">01</span><h3>Embedded with the users</h3><p>Revenue, finance, ops and guest teams bring me problems directly. I built the request portal they file them in, and ship the fixes straight back to them.</p></div>
+      <div class="fde reveal" style="--hc:var(--teal)"><span class="fde-n">02</span><h3>Integrate anything</h3><p>10+ third-party systems wired in: property management, channel manager, CRM, payments, KYC, credit bureau, smart locks and messaging. Webhooks, polling, retries.</p></div>
+      <div class="fde reveal" style="--hc:var(--violet)"><span class="fde-n">03</span><h3>AI that does real work</h3><p>LLM assistants that read, classify and draft, wired to live business data and kept in check with queues, limits and a human in the loop.</p></div>
+      <div class="fde reveal" style="--hc:var(--amber)"><span class="fde-n">04</span><h3>Automate the repetitive</h3><p>Scheduled syncs, background workers and queues that replace manual copy-paste, so teams spend time on decisions, not data entry.</p></div>
+    </div>
+
+    <div class="ai-board reveal">
+      <div class="ai-head"><span class="ai-dot"></span>Shipped to production</div>
+      <div class="ai-list">
+        <div class="ai-item"><div class="ai-ic" style="--hc:var(--violet)">✉</div><div><h4>AI email assistant <span class="ai-tag">bnbme · LLM</span></h4><p>Checks the team inbox every 10 minutes; an LLM analyses each email and drafts a reply, so the team reviews instead of typing.</p></div></div>
+        <div class="ai-item"><div class="ai-ic" style="--hc:var(--coral)">◉</div><div><h4>AI guest-messaging pipeline <span class="ai-tag">bnbme · Agents</span></h4><p>An AI guest-chat agent's action items arrive over a secured webhook. Each becomes its own job: reply to the guest, escalate to staff, or open a maintenance ticket. Nothing is lost, even while the bot is switched off.</p></div></div>
+        <div class="ai-item"><div class="ai-ic" style="--hc:var(--teal)">⚿</div><div><h4>Keyless check-in automation <span class="ai-tag">bnbme · IoT</span></h4><p>Smart-lock door codes created and sent to guests automatically before arrival, with no one on the ops team touching it.</p></div></div>
+        <div class="ai-item"><div class="ai-ic" style="--hc:var(--amber)">⟳</div><div><h4>25 scheduled syncs <span class="ai-tag">bnbme · Automation</span></h4><p>Bookings, prices, reviews, payments, exchange rates and CRM kept in sync on schedules. I built and run jobs for bookings, CRM, messaging and locks, plus Redis queues and worker threads in the legacy backend.</p></div></div>
+        <div class="ai-item"><div class="ai-ic" style="--hc:var(--pink)">✦</div><div><h4>GenAI student reports <span class="ai-tag">VIDYSEA · AWS Bedrock</span></h4><p>Test scores turned into written reports for students, counsellors and parents, generated in the background so the app never waits.</p></div></div>
+        <div class="ai-item"><div class="ai-ic" style="--hc:var(--violet)">⌕</div><div><h4>Ask your data in plain English <span class="ai-tag">LangGraph</span></h4><p>A natural-language query interface that turns questions into answers from the database.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow reveal">03 · Experience</div>
+    <h2 class="reveal">Where I've <em>worked</em></h2>
+    <p class="sub reveal">Product companies and client work, always close to the people who use what I build. Click a role to expand or collapse it.</p>
+
+    <div class="timeline" id="timeline">
+      <div class="rail"><i id="railFill"></i></div>
+
+      <div class="xp open reveal">
+        <div class="node"></div>
+        <div class="xp-card">
+          <div class="xp-head" role="button" tabindex="0" aria-expanded="true">
+            <div class="xp-logo" style="background:linear-gradient(135deg,var(--coral),var(--pink));color:#1a0d08">b</div>
+            <div class="xp-meta"><h3>bnbme Holiday Homes</h3><div class="role">Software Engineer · Full Stack</div></div>
+            <div class="xp-when"><span class="now"><span class="dot"></span>Jun 2026 – Present</span></div>
+            <div class="xp-toggle">+</div>
+          </div>
+          <div class="xp-body"><div><div class="xp-inner">
+            <div class="xp-kpis">
+              <span><b style="color:var(--coral)">2</b>platforms launched</span>
+              <span><b style="color:var(--amber)">3</b>markets</span>
+              <span><b style="color:var(--teal)">39</b>modules</span>
+              <span><b style="color:var(--violet)">10+</b>integrations</span>
+            </div>
+            <ul>
+              <li>Work across the full stack of the <b>Nerve Center</b>, bnbme's internal operations platform for revenue, bookings, finance, owners and guest operations across the UAE, Saudi Arabia and Germany.</li>
+              <li>Stabilised the legacy Node.js and React Nerve Center (booking pipeline, queues, integrations), then drove the move of its features onto a new <b>Next.js 15 + Supabase</b> platform.</li>
+              <li>Delivered <b>39 Nerve Center modules and 10+ third-party integrations</b>, from revenue dashboards to guest check-in with online payments.</li>
+              <li>Built revenue, accrual and daily-sales reporting used by leadership, plus a role-based permissions system that controls access to every module.</li>
+              <li>Launched the new <b>bnbmehomes.com</b> on the same stack, with live availability, direct booking with online payment, and SEO landing pages.</li>
+            </ul>
+            <div class="tags"><span class="tag">Next.js 15</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">Node.js</span><span class="tag">Bull queues</span><span class="tag">Tailwind 4</span></div>
+          </div></div></div>
+        </div>
+      </div>
+
+      <div class="xp reveal">
+        <div class="node"></div>
+        <div class="xp-card">
+          <div class="xp-head" role="button" tabindex="0" aria-expanded="false">
+            <div class="xp-logo" style="background:linear-gradient(135deg,var(--violet),var(--teal));color:#0d0b14">H</div>
+            <div class="xp-meta"><h3>HashStudioz Technology</h3><div class="role">Software Engineer · FinTech &amp; EdTech</div></div>
+            <div class="xp-when">Dec 2023 – May 2026</div>
+            <div class="xp-toggle">+</div>
+          </div>
+          <div class="xp-body"><div><div class="xp-inner">
+            <div class="xp-kpis">
+              <span><b style="color:var(--violet)">8+</b>production apps</span>
+              <span><b style="color:var(--teal)">10K+</b>monthly active users</span>
+              <span><b style="color:var(--coral)">2×</b>Spotlight Winner</span>
+            </div>
+            <ul>
+              <li>Built and maintained 8+ production web apps end to end, with React/Next.js frontends and Node.js/NestJS backends, serving 10K+ monthly active users across FinTech and EdTech.</li>
+              <li>Improved load times and Lighthouse scores through code splitting, SSR/SSG, query optimisation, Redis caching and virtualisation.</li>
+              <li>Built a shared React/TypeScript component library and reusable backend patterns that cut repeated work across teams.</li>
+              <li>Owned auth flows (JWT, OAuth, Keycloak, RBAC), third-party integrations, background jobs and CI/CD pipelines.</li>
+              <li>Main projects: VIDYSEA (EdTech, AI), BIMAPAY (FinTech), ServUp (hospitality hiring), ALLEN (EdTech) and Home Inspection (PropTech).</li>
+              <li>Recognised as Spotlight Winner in Q2 2024 and H2 2025.</li>
+            </ul>
+            <div class="tags"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">NestJS</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">AWS</span><span class="tag">GitHub Actions</span></div>
+          </div></div></div>
+        </div>
+      </div>
+
+      <div class="xp reveal">
+        <div class="node"></div>
+        <div class="xp-card">
+          <div class="xp-head" role="button" tabindex="0" aria-expanded="false">
+            <div class="xp-logo" style="background:linear-gradient(135deg,var(--amber),var(--coral));color:#1a0d08">R</div>
+            <div class="xp-meta"><h3>College of Engineering Roorkee</h3><div class="role">B.Tech (Hons.), Computer Science Engineering</div></div>
+            <div class="xp-when">2019 – 2023</div>
+            <div class="xp-toggle">+</div>
+          </div>
+          <div class="xp-body"><div><div class="xp-inner">
+            <div class="xp-kpis"><span><b style="color:var(--amber)">79%</b>aggregate</span><span><b style="color:var(--teal)">GDSC</b>member, 2022 – present</span></div>
+            <ul>
+              <li>Affiliated to Uttarakhand Technical University.</li>
+              <li>Member of the Google Developer Student Clubs × Quantum University Sub-Chapter since 2022.</li>
+            </ul>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow reveal">04 · Projects</div>
+    <h2 class="reveal">Things I've <em>built</em></h2>
+    <p class="sub reveal">Six featured projects across travel, EdTech, FinTech and hospitality. They're grouped by company, and within each company the projects I went deepest on come first and get the most space.</p>
+    <div class="pstats reveal">
+      <div><b data-count="10" data-suffix="+">0</b><span>products shipped</span></div>
+      <div><b data-count="5">0</b><span>industries</span></div>
+      <div><b data-count="10" data-suffix="K+">0</b><span>monthly active users served at HashStudioz</span></div>
+      <div><b data-count="10" data-suffix="+">0</b><span>third-party integrations</span></div>
+    </div>
+
+    <div class="panel reveal career">
+      <h4>Career at a glance</h4>
+      <p class="note">Continuous since December 2023. Click a project to jump to it.</p>
+      <div class="ctrack">
+        <div class="cseg hs" style="flex:30"><b>HashStudioz</b><span>Dec 2023 – May 2026 · Software Engineer</span></div>
+        <div class="cseg bb" style="flex:7"><b>bnbme</b><span>Jun 2026 – now</span></div>
+      </div>
+      <div class="cprojects">
+        <div style="flex:30"><a href="#p-vidysea" style="--pc:var(--violet)">VIDYSEA</a><a href="#p-bimapay" style="--pc:var(--coral)">BIMAPAY</a><a href="#p-allen" style="--pc:var(--teal)">ALLEN</a><a href="#p-servup" style="--pc:var(--amber)">ServUp</a><span class="cplain" style="--pc:var(--pink)">Home Inspection</span></div>
+        <div style="flex:7"><a href="#p-nerve" style="--pc:var(--coral)">Nerve Center</a><a href="#p-web" style="--pc:var(--teal)">bnbmehomes.com</a></div>
+      </div>
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+    <div class="grp reveal" style="--gc:var(--coral)"><span class="gname">At bnbme</span><span class="gline"></span><span class="gmeta">Jun 2026 – now · 2 projects</span></div>
+    <!-- 01 Nerve Center -->
+    <article class="px t1 reveal" id="p-nerve" style="--pc:var(--coral)">
+      <div class="px-head">
+        <div class="px-num">01</div>
+        <div class="px-title">
+          <div class="dom">Travel · Internal platform · bnbme</div>
+          <h3>Nerve Center</h3>
+          <p class="tagline">The operations platform bnbme's revenue, finance, ops and guest teams use every day. I kept the legacy system running and extended it, then moved its features onto a new Next.js + Supabase platform.</p>
+        </div>
+        <div class="px-meta"><span class="badge-live"><span class="dot"></span>In use daily</span><span>Full stack</span></div>
+      </div>
+      <div class="ph-kpis imp">
+        <div><b>Live migration</b><span>Moved a revenue-critical platform to a new stack while the business kept running on it</span></div>
+        <div><b>3 countries</b><span>Runs operations for the UAE, Saudi Arabia and Germany</span></div>
+        <div><b>10+ systems</b><span>Property management, payments, CRM, IoT devices and AI, synced into one place</span></div>
+        <div><b>Every day</b><span>Revenue, finance, ops and guest teams run their work on it</span></div>
+      </div>
+      <div class="px-hl"><span>The hard part</span><p>Rebuilding a live, revenue-critical system without stopping the business. I kept the old platform running and extended it, while moving its features one by one onto Next.js and Supabase, with row-level security so each team sees only its own data.</p></div>
+      <div class="switch" id="switch">
+        <span class="pill" id="pill"></span>
+        <button class="on" data-p="old">Phase 1 · Old Nerve Center</button>
+        <button data-p="new">Phase 2 · New Nerve Center</button>
+      </div>
+      <div class="phase-stage">
+        <div class="phase" id="phase" style="--pc:var(--old)">
+          <div class="glow"></div>
+          <div class="lbl" id="phLbl"></div>
+          <h3 id="phTitle"></h3>
+          <div class="period" id="phPeriod"></div>
+          <ul id="phList"></ul>
+        </div>
+        <div class="arch">
+          <h4>How data flows</h4>
+          <p>External systems sync into the Nerve Center, which feeds the teams' dashboards</p>
+          <svg viewBox="0 0 400 330" id="archSvg" role="img" aria-label="Diagram: integrations flow into the Nerve Center, which feeds dashboards">
+            <defs><linearGradient id="core" x1="0" x2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#9d8cff"/></linearGradient></defs>
+            <g id="archLines" fill="none" stroke-width="1.5"></g>
+            <g id="archNodes" font-family="Manrope, system-ui, sans-serif" font-size="11" font-weight="600"></g>
+          </svg>
+        </div>
+      </div>
+      <div class="px-foot">
+        <div><div class="ph-h">Modules I shipped</div><div class="chips2"><span>Revenue dashboard</span><span>Accrual booking report</span><span>Daily sales report</span><span>Inventory performance</span><span>Key accounts</span><span>Receivables &amp; payouts</span><span>Invoices &amp; approvals</span><span>Quotation tool</span><span>Request portal</span><span>Roles &amp; permissions</span><span>Property bulk upload</span><span>Guest check-in</span><span>Guest messaging</span></div></div>
+        <div><div class="ph-h">Stack</div><div class="tags" style="margin:0"><span class="tag">Next.js 15</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Supabase + RLS</span><span class="tag">PostgreSQL</span><span class="tag">Node.js</span><span class="tag">Bull queues</span><span class="tag">Tailwind 4</span></div></div>
+      </div>
+    </article>
+    <!-- 03 Website -->
+    <article class="px t2 reveal" id="p-web" style="--pc:var(--teal)">
+      <div class="px-head">
+        <div class="px-num">02</div>
+        <div class="px-title">
+          <div class="dom">Travel · Public website · bnbme</div>
+          <h3>bnbmehomes.com</h3>
+          <p class="tagline">bnbme's new direct-booking website, on the same stack and database as the Nerve Center. I'm its main contributor.</p>
+        </div>
+        <div class="px-meta"><span class="badge-live"><span class="dot"></span>Live</span><a class="btn primary" href="https://bnbmehomes.com" target="_blank" rel="noopener" style="padding:8px 16px;font-size:13px">Visit site ↗</a></div>
+      </div>
+      <div class="ph-kpis imp">
+        <div><b>Direct revenue</b><span>Commission-free bookings straight to bnbme instead of through travel sites</span></div>
+        <div><b>Two-way sync</b><span>Live availability and prices in, confirmed bookings out to the channel manager</span></div>
+        <div><b>Book &amp; pay</b><span>Search to paid booking, with extras and confirmation, in one flow</span></div>
+        <div><b>Built to rank</b><span>City and area landing pages, sitemap and redirects so old links keep their traffic</span></div>
+      </div>
+      <div class="px-hl"><span>The hard part</span><p>Keeping the website and the channel manager in step. Prices and availability come in live, and a booking paid on the site is created in the channel manager straight away, so the same night can't be sold twice across booking channels.</p></div>
+      <div class="ph-grid">
+        <div><div class="ph-h">What I built</div><ul class="ph-list">
+          <li>Search with Google Maps, dates and guests, showing live availability and prices from the channel manager.</li>
+          <li>A direct booking flow (book, pay online, add extras, confirmation) that creates the booking in the channel manager automatically.</li>
+          <li>Property pages with 365-day "from" prices and minimum-stay rules, plus shareable wishlists.</li>
+          <li>SEO metadata, sitemap, city and area pages, a blog, and redirects for old links; self-hosted fonts and image work for speed.</li>
+        </ul></div>
+        <div>
+          <div class="browser">
+            <div class="bbar"><i></i><i></i><i></i><div class="url" id="wUrl">bnbmehomes.com</div></div>
+            <div class="bview" id="wView"></div>
+            <div class="bnote">Illustration of the guest flow. Listings and prices are placeholders.</div>
+          </div>
+          <div class="wpills" id="wSteps"></div>
+        </div>
+      </div>
+      <div class="px-foot one"><div><div class="ph-h">Stack</div><div class="tags" style="margin:0"><span class="tag">Next.js 15</span><span class="tag">React 19</span><span class="tag">Supabase</span><span class="tag">Tailwind 4</span><span class="tag">Google Maps</span><span class="tag">Vercel</span></div></div></div>
+    </article>
+
+    <div class="grp reveal" style="--gc:var(--violet)"><span class="gname">At HashStudioz</span><span class="gline"></span><span class="gmeta">Dec 2023 – May 2026 · 4 featured projects</span></div>
+    <!-- 02 VIDYSEA -->
+    <article class="px t1 reveal" id="p-vidysea" style="--pc:var(--violet)">
+      <div class="px-head">
+        <div class="px-num">03</div>
+        <div class="px-title">
+          <div class="dom">EdTech · AI · HashStudioz</div>
+          <h3>VIDYSEA</h3>
+          <p class="tagline">A psychometric assessment platform for schools. Staff build tests, schedule them and score them, and the platform generates AI-assisted reports for students, counsellors and parents.</p>
+        </div>
+        <div class="px-meta"><span>Full stack</span></div>
+      </div>
+      <div class="ph-kpis imp">
+        <div><b>GenAI in production</b><span>AI-written student reports generated on AWS Bedrock</span></div>
+        <div><b>End to end</b><span>Owned both the frontend and the backend</span></div>
+        <div><b>Scoring engine</b><span>VARK, cumulative and career-interest scoring, driven by rules</span></div>
+        <div><b>3 audiences</b><span>Reports for students, counsellors and parents</span></div>
+      </div>
+      <div class="px-hl"><span>The hard part</span><p>Turning raw test answers into reports people can act on. I built a rules-driven scoring engine, ran AI report generation in the background so the app never freezes while it works, and merged several assessments into one combined PDF.</p></div>
+      <div class="ph-grid">
+        <div><div class="ph-h">What I built</div><ul class="ph-list">
+          <li>Admin console: organisation profile, users, roles, students, grades, sections, boards and school types, with bulk student upload and data export.</li>
+          <li>Question management: question types, sections and sub-sections, leaf-level scoring, negative marking and bulk upload from sample sheets.</li>
+          <li>Assessment scheduler, OTP login and reminder emails that carry the student's OTP.</li>
+          <li>Report engine: interpretation rules and scoring methods (cumulative, VARK, career-interest sub-levels), plus combined reports that merge several assessments into one PDF.</li>
+          <li>AI report generation on AWS Bedrock, with polling and status tracking so the UI never blocks.</li>
+          <li>Multi-language UI with language-aware headers and content.</li>
+        </ul></div>
+        <div class="ph-box"><div class="ph-h">How an assessment flows · click a step</div><div class="stepper" data-steps="vidysea"></div></div>
+      </div>
+      <div class="px-foot">
+        <div><div class="ph-h">Modules</div><div class="chips2"><span>Assessment management</span><span>Question types</span><span>Sections &amp; sub-sections</span><span>Report builder</span><span>Interpretation rules</span><span>Combined templates</span><span>Roles &amp; permissions</span><span>School &amp; student management</span><span>Counsellor &amp; parent validation</span></div></div>
+        <div><div class="ph-h">Stack</div><div class="tags" style="margin:0"><span class="tag">Next.js 15</span><span class="tag">React 19</span><span class="tag">Tailwind 4</span><span class="tag">Express 5</span><span class="tag">Sequelize</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">AWS Bedrock</span></div></div>
+      </div>
+    </article>
+    <!-- 04 BIMAPAY -->
+    <article class="px t2 reveal" id="p-bimapay" style="--pc:var(--coral)">
+      <div class="px-head">
+        <div class="px-num">04</div>
+        <div class="px-title">
+          <div class="dom">FinTech · Lending · HashStudioz</div>
+          <h3>BIMAPAY</h3>
+          <p class="tagline">A digital lending platform that lets customers pay insurance premiums in EMIs. Customers go through paperless KYC, a credit check, an e-mandate and an e-signed contract, and the loan is paid out to the insurer. Agents and partners run it day to day.</p>
+        </div>
+        <div class="px-meta"><span>Frontend &amp; backend</span></div>
+      </div>
+      <div class="ph-kpis imp">
+        <div><b>Real money</b><span>Loans paid out to insurers and EMIs collected every month</span></div>
+        <div><b>Paperless KYC</b><span>Aadhaar OTP, face match, e-mandate and e-sign in one journey</span></div>
+        <div><b>8+ integrations</b><span>Credit bureau, KYC, e-sign, payments and loan management</span></div>
+        <div><b>Real time</b><span>Live payment and credit status pushed to agents over WebSockets</span></div>
+      </div>
+      <div class="px-hl"><span>The hard part</span><p>Making a 15+ step regulated lending journey feel simple. Agents take a customer from application to signed loan in one sitting, and reconciliation and retry logic make sure no payment fails silently.</p></div>
+      <div class="ph-grid">
+        <div><div class="ph-h">What I built</div><ul class="ph-list">
+          <li>Multi-step onboarding with OTP verification for Aadhaar, PAN and loan applications, built to feel seamless for agents who use it all day.</li>
+          <li>Integrations with the credit bureau, payment gateway and KYC/banking providers.</li>
+          <li>Real-time payment and credit-score status, with clear feedback, retry states and fallbacks.</li>
+          <li>Payment status reconciliation and retry logic, so nothing fails silently with customers' money.</li>
+        </ul></div>
+        <div class="ph-box"><div class="ph-h">The loan journey · click a step</div><div class="stepper" data-steps="bimapay"></div></div>
+      </div>
+      <div class="px-foot">
+        <div><div class="ph-h">Platform capabilities</div><div class="chips2"><span>Configurable journey engine</span><span>Role &amp; permission checks</span><span>Live status over WebSockets</span><span>UPI Autopay &amp; e-NACH mandates</span><span>Aadhaar e-sign</span><span>Funnel &amp; journey analytics</span><span>EMI reminders &amp; status sync</span><span>Daily backups</span></div></div>
+        <div><div class="ph-h">Stack</div><div class="tags" style="margin:0"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Redux Toolkit</span><span class="tag">NestJS</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">WebSockets</span><span class="tag">AWS S3</span><span class="tag">Sentry</span></div></div>
+      </div>
+    </article>
+    <!-- 05 ALLEN -->
+    <article class="px t2 reveal" id="p-allen" style="--pc:var(--teal)">
+      <div class="px-head">
+        <div class="px-num">05</div>
+        <div class="px-title">
+          <div class="dom">EdTech · HashStudioz</div>
+          <h3>ALLEN</h3>
+          <p class="tagline">The web console ALLEN Career Institute's teachers, faculty and staff use to run classes. I built the Broadcasting module educators use to push content to students, worked on the Internal Reports portal ALLEN's teams use to track faculty, students, tests and classes, and contributed to class scheduling.</p>
+        </div>
+        <div class="px-meta"><span>Frontend</span></div>
+      </div>
+      <div class="ph-kpis imp">
+        <div><b>5K+</b><span>Concurrent users the console handles</span></div>
+        <div><b>India-scale</b><span>Used by one of India's largest coaching institutes</span></div>
+        <div><b>60+ reports</b><span>On faculty, students, tests and classes for ALLEN's teams</span></div>
+        <div><b>Web + mobile</b><span>Broadcasts reach students on both</span></div>
+      </div>
+      <div class="px-hl"><span>The hard part</span><p>Shipping into a large enterprise monorepo used by thousands of educators at once. I owned the Broadcasting module end to end and helped build an Internal Reports portal that plugs into the console as its own app.</p></div>
+      <div class="ph-grid">
+        <div><div class="ph-h">What I built</div><ul class="ph-list">
+          <li>The Broadcasting module end to end: create, edit and save drafts, connect it to the APIs, filter by creator, and show list and detail views with status.</li>
+          <li>Batch selection for teachers and employees, with role-based filters that stay in sync between list and detail views.</li>
+          <li>Image and PDF attachments, previewed from a local stream before upload, with proper loaders and empty states.</li>
+          <li>Reporting in AG Grid for attendance, test results and faculty data, with filtering, sorting and drill-downs for each role.</li>
+          <li>Upload on the new class schedule, and batch API fixes for teachers.</li>
+          <li>Internal Reports portal: a separate Next.js app plugged into the console through a proxy route, with reports on faculty, students, tests, classes, lecture plans and feedback, built on AG Grid with Excel downloads and date-range filters.</li>
+        </ul></div>
+        <div class="ph-box"><div class="ph-h">How a broadcast flows · click a step</div><div class="stepper" data-steps="allen"></div></div>
+      </div>
+      <div class="px-foot">
+        <div><div class="ph-h">Areas I worked in</div><div class="chips2"><span>Broadcast CRM</span><span>Report management</span><span>Class scheduling</span><span>Batches</span><span>Shared UI components</span><span>App shell</span><span>CMS</span><span>Doubts</span><span>Test management</span><span>Internal Reports portal</span></div></div>
+        <div><div class="ph-h">Stack</div><div class="tags" style="margin:0"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Redux Toolkit</span><span class="tag">AG Grid</span><span class="tag">Material UI</span><span class="tag">ExcelJS</span><span class="tag">Nx / Lerna monorepo</span><span class="tag">Jest</span><span class="tag">Playwright</span></div></div>
+      </div>
+    </article>
+
+    <!-- 04 ServUp -->
+    <article class="px t2 reveal" id="p-servup" style="--pc:var(--amber)">
+      <div class="px-head">
+        <div class="px-num">06</div>
+        <div class="px-title">
+          <div class="dom">Hospitality · Marketplace · HashStudioz</div>
+          <h3>ServUp</h3>
+          <p class="tagline">A staffing portal for restaurants, cafés and small businesses. Owners recruit hospitality staff, put them on shifts and approve the hours worked, all in one place. I set up the backend from an empty repo and built the hiring, shift and approval flows.</p>
+        </div>
+        <div class="px-meta"><span>Backend, from scratch</span></div>
+      </div>
+      <div class="ph-kpis imp">
+        <div><b>0 → 1</b><span>Designed and built the backend from an empty repo</span></div>
+        <div><b>Two-sided</b><span>A marketplace for businesses and hospitality workers</span></div>
+        <div><b>Clash-free shifts</b><span>Scheduling that blocks double bookings, with hours approval</span></div>
+        <div><b>Payments</b><span>Stripe subscriptions with signed webhooks</span></div>
+      </div>
+      <div class="px-hl"><span>The hard part</span><p>Designing a two-sided marketplace backend from scratch: hiring, clash-free shift scheduling, approval of hours worked and payouts, with clean module boundaries the frontend team could build on from day one.</p></div>
+      <div class="ph-grid">
+        <div><div class="ph-h">What I built</div><ul class="ph-list">
+          <li><b>Recruitment:</b> businesses post roles with skills, pay and location, review applicants, shortlist and hire them onto their team.</li>
+          <li><b>Shift assignment:</b> managers create shifts by role and time and assign them to team members or open them to available workers, with clash checks so nobody is double-booked.</li>
+          <li><b>Shift approval:</b> workers confirm shifts and log hours; managers approve or reject them with a note, and approved hours feed into payouts.</li>
+          <li>An Express 5 + TypeScript + TypeORM + PostgreSQL service, split into auth, employer, employee, payment, email and storage modules.</li>
+          <li>Email OTP verification in Redis; the user is created only after verification.</li>
+          <li>Stripe payment intents and signed webhooks; AWS S3 uploads; seeders for skills and plans.</li>
+          <li>Flow docs, a testing guide and a Postman collection for the frontend team.</li>
+        </ul></div>
+        <div class="ph-box"><div class="ph-h">Explore the flows · click a step</div>
+          <div class="ftabs"><button class="on" data-f="servup_hire">Recruitment</button><button data-f="servup_shift">Shifts</button><button data-f="servup_appr">Approval</button><button data-f="servup">Onboarding</button></div>
+          <div class="stepper" data-steps="servup_hire" data-flow="servup_hire"></div>
+          <div class="stepper" data-steps="servup_shift" data-flow="servup_shift" hidden></div>
+          <div class="stepper" data-steps="servup_appr" data-flow="servup_appr" hidden></div>
+          <div class="stepper" data-steps="servup" data-flow="servup" hidden></div>
+        </div>
+      </div>
+      <div class="px-foot one"><div><div class="ph-h">Stack</div><div class="tags" style="margin:0"><span class="tag">Node.js</span><span class="tag">Express 5</span><span class="tag">TypeScript</span><span class="tag">TypeORM</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Stripe</span><span class="tag">AWS S3</span></div></div></div>
+    </article>
+
+    
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow reveal">05 · Toolkit</div>
+    <h2 class="reveal">The <em>stack</em> I work in</h2>
+    <p class="sub reveal">The tools I reach for, from the interface down to the database. Hover to pause.</p>
+  </div>
+  <div class="marquee reveal"><div class="track" id="m1"></div></div>
+  <div class="marquee rev reveal"><div class="track" id="m2"></div></div>
+  <div class="wrap">
+    <div class="skillgrid">
+      <div class="sk reveal" style="--cc:var(--coral)"><h4>Frontend</h4><div class="tags"><span class="tag">React 19</span><span class="tag">Next.js 15</span><span class="tag">TypeScript</span><span class="tag">Redux Toolkit</span><span class="tag">React Query</span><span class="tag">Tailwind CSS</span><span class="tag">Material UI</span><span class="tag">AG Grid</span><span class="tag">Angular</span></div></div>
+      <div class="sk reveal" style="--cc:var(--amber)"><h4>Backend</h4><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">NestJS</span><span class="tag">REST</span><span class="tag">GraphQL</span><span class="tag">Webhooks</span><span class="tag">Bull queues</span><span class="tag">Microservices</span></div></div>
+      <div class="sk reveal" style="--cc:var(--teal)"><h4>Data</h4><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Supabase + RLS</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">Medallion layers</span></div></div>
+      <div class="sk reveal" style="--cc:var(--violet)"><h4>Cloud &amp; DevOps</h4><div class="tags"><span class="tag">AWS (S3, Bedrock)</span><span class="tag">Vercel</span><span class="tag">DigitalOcean</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">SonarQube</span></div></div>
+      <div class="sk reveal" style="--cc:var(--pink)"><h4>Auth &amp; Security</h4><div class="tags"><span class="tag">JWT</span><span class="tag">OAuth</span><span class="tag">Keycloak</span><span class="tag">RBAC</span><span class="tag">Signed webhooks</span></div></div>
+      <div class="sk reveal" style="--cc:var(--teal)"><h4>AI &amp; Automation</h4><div class="tags"><span class="tag">LLM APIs</span><span class="tag">AI agents</span><span class="tag">Prompt design</span><span class="tag">AWS Bedrock</span><span class="tag">Cron &amp; schedulers</span><span class="tag">Webhooks</span><span class="tag">Redis queues</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">OpenAI</span><span class="tag">AI chat bots</span><span class="tag">Sentry</span><span class="tag">Jest</span><span class="tag">Postman</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="edu">
+      <div class="panel reveal"><div class="badge grad-text">2× Spotlight</div><h4>HashStudioz Spotlight Winner</h4><p>Recognised in Q2 2024 and H2 2025 for delivery and ownership on client projects.</p></div>
+      <div class="panel reveal"><div class="badge" style="color:var(--teal)">GDSC</div><h4>Google Developer Student Clubs</h4><p>Quantum University Sub-Chapter, 2022 – present.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+  <div class="wrap">
+    <div class="eyebrow reveal">06 · Contact</div>
+    <h2 class="reveal">Let's build<br><em class="grad-text">something real.</em></h2>
+    <p class="sub reveal" style="margin:0 auto 12px">Open to conversations about full-stack and product engineering roles.</p>
+    <div class="cta reveal">
+      <a class="btn primary magnetic" href="mailto:upadhyaypiyush29@gmail.com">upadhyaypiyush29@gmail.com <span class="arr">→</span></a>
+      <a class="btn magnetic" href="https://www.linkedin.com/in/piyush0329" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn magnetic" href="https://github.com/piyush0329" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Piyush Kumar Upadhyay</span><span>Hand-built · Hosted on Netlify</span></div></footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="close" id="mClose" aria-label="Close">×</button>
+    <div class="dom mono" id="mDom" style="font-size:12px;letter-spacing:.08em"></div>
+    <h3 id="mTitle"></h3>
+    <ul id="mList"></ul>
+    <div class="tags" id="mTags"></div>
+  </div>
+</div>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+
+/* ambient spotlight, progress, nav */
+addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')},{passive:true});
+const prog=$('#progress'), nav=$('#nav');
+const sections=$$('section[id]'), links=$$('nav ul a');
+function onScroll(){
+  const h=document.documentElement; prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  nav.classList.toggle('scrolled',h.scrollTop>20);
+  let cur='';sections.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.dataset.nav||s.id});
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  // timeline rail
+  const tl=$('#timeline'), r=tl.getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));
+  $('#railFill').style.height=(p*100)+'%';
+  $$('.xp',tl).forEach(x=>{const nr=$('.node',x).getBoundingClientRect();x.classList.toggle('lit',nr.top<innerHeight*.6)});
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* role rotator */
+const roles=['operations platforms','AI assistants that do real work','automations that replace manual work','integrations with any API','revenue dashboards','booking pipelines','fast, polished UIs'];
+let ri=0;const rot=$('#rot');
+if(!RM) setInterval(()=>{
+  const next=roles[++ri%roles.length];let t=rot.textContent;
+  const del=setInterval(()=>{t=t.slice(0,-1);rot.textContent=t;if(!t){clearInterval(del);let i=0;const typ=setInterval(()=>{rot.textContent=next.slice(0,++i);if(i>=next.length)clearInterval(typ)},45)}},25);
+},3200);
+
+/* hero network canvas */
+(function(){
+  const c=$('#net'),x=c.getContext('2d');let w,h,pts=[],m={x:-999,y:-999};
+  const cols=['#ff7a59','#9d8cff','#3ee6c1','#ffc15e'];
+  function size(){w=c.width=c.offsetWidth*devicePixelRatio;h=c.height=c.offsetHeight*devicePixelRatio;
+    const n=Math.min(90,Math.floor(c.offsetWidth*c.offsetHeight/14000));
+    pts=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35*devicePixelRatio,vy:(Math.random()-.5)*.35*devicePixelRatio,c:cols[Math.random()*4|0],r:(Math.random()*1.6+.8)*devicePixelRatio}))}
+  size();addEventListener('resize',size);
+  c.parentElement.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();m.x=(e.clientX-b.left)*devicePixelRatio;m.y=(e.clientY-b.top)*devicePixelRatio});
+  c.parentElement.addEventListener('pointerleave',()=>{m.x=m.y=-999});
+  const D=140*devicePixelRatio;
+  function frame(){
+    x.clearRect(0,0,w,h);
+    for(const p of pts){
+      if(!RM){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;}
+      const dx=m.x-p.x,dy=m.y-p.y,dm=Math.hypot(dx,dy);
+      if(dm<D*1.3&&!RM){p.x-=dx/dm*.6;p.y-=dy/dm*.6}
+    }
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<D){x.strokeStyle=`rgba(157,140,255,${(1-d/D)*.28})`;x.lineWidth=devicePixelRatio*.8;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+    }
+    for(const p of pts){
+      const dm=Math.hypot(m.x-p.x,m.y-p.y);
+      if(dm<D*1.6){x.strokeStyle=`rgba(255,122,89,${(1-dm/(D*1.6))*.5})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(m.x,m.y);x.stroke()}
+      x.fillStyle=p.c;x.globalAlpha=.85;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();x.globalAlpha=1;
+    }
+    if(!RM)requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* magnetic buttons */
+if(!RM)$$('.magnetic').forEach(b=>{
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+  b.addEventListener('pointerleave',()=>{b.style.transition='transform .4s';b.style.transform='';setTimeout(()=>b.style.transition='',400)});
+});
+
+/* count-up */
+function countUp(el){
+  const to=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
+  if(RM){el.textContent=pre+to+suf;return}
+  const t0=performance.now(),dur=1400;
+  (function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(to*e)+suf;if(k<1)requestAnimationFrame(step)})(t0);
+}
+
+/* experience accordion */
+$$('.xp-head').forEach(hd=>{
+  const go=()=>{const x=hd.closest('.xp');x.classList.toggle('open');hd.setAttribute('aria-expanded',x.classList.contains('open'))};
+  hd.addEventListener('click',go);hd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+});
+
+/* phase toggle */
+const phases={
+  old:{c:'var(--old)',lbl:'Phase 1 · Old Nerve Center',t:'Stabilise and extend',p:'Node.js · Express · Bull · React (Vite)',
+    li:['Rebuilt the booking-ingestion flow with a two-queue design and an extra protection layer so no booking is missed.',
+        'Fixed connection-pool hangs and duplicate entries in finance reports, and added indexes and unique constraints.',
+        'Built webhook push paths from the operations data into the reporting (silver/gold) data layers.',
+        'Automated smart-lock PIN delivery to guests with timezone-safe scheduling, a poller and a manual-send fallback.',
+        'Connected the CRM to automate owner onboarding and attach management fees.',
+        'Integrated an AI guest-messaging bot and a WhatsApp inbox with signed webhooks, observability and a cutover switch.',
+        'Added multi-country VAT accrual (5% UAE, 15% KSA) and corrected cleaning-fee and occupied-night logic.'],
+    hub:'Node.js API + queues', out:['Back-office UI','Owner portal','Finance reports']},
+  new:{c:'var(--new)',lbl:'Phase 2 · New Nerve Center',t:'Rebuild and scale',p:'Next.js 15 · React 19 · Supabase · Tailwind 4',
+    li:["Brought the old platform's modules over to a single Next.js + Supabase codebase with row-level security.",
+        'Built a granular role and permission system covering every module, dashboard and action.',
+        'Built the revenue, accrual, daily-sales, key-accounts and inventory-performance dashboards.',
+        'Built the finance flows: receivables reconciliation, payout rules, invoices with multi-step approvals, and bulk import and export.',
+        'Built a quotation tool that creates inquiries and invoices in the channel manager automatically.',
+        'Built guest check-in with online payments for extras and pet fees, and moved the lock and messaging integrations to the new platform.',
+        'Rebuilt the public booking website with live availability, prices, Google Maps, analytics and redirects from old links.'],
+    hub:'Next.js + Supabase', out:['39 dashboards','Guest check-in','Public website']}
+};
+const ins=['Channel manager','Pricing engine','Smart locks','Messaging + AI','CRM','Payments'];
+function drawArch(k){
+  const P=phases[k],L=$('#archLines'),N=$('#archNodes'),col=k==='old'?'#ffc15e':'#3ee6c1';
+  let l='',n='';
+  ins.forEach((t,i)=>{const y=22+i*50;
+    l+=`<path d="M112 ${y+12} C 160 ${y+12}, 150 165, 190 165" stroke="${col}" stroke-opacity=".55" class="flow"/>`;
+    n+=`<g class="anode"><rect x="4" y="${y}" width="108" height="24" rx="12" fill="#13101d" stroke="#3a3355"/><text x="58" y="${y+16}" text-anchor="middle" fill="#d4ccdf">${t}</text></g>`});
+  P.out.forEach((t,i)=>{const y=95+i*58;
+    l+=`<path d="M290 165 C 310 165, 300 ${y+14}, 316 ${y+14}" stroke="#9d8cff" stroke-opacity=".6" class="flow"/>`;
+    n+=`<g class="anode"><rect x="300" y="${y}" width="96" height="28" rx="14" fill="#13101d" stroke="#3a3355"/><text x="348" y="${y+18}" text-anchor="middle" fill="#d4ccdf" font-size="10">${t}</text></g>`});
+  n+=`<rect x="186" y="130" width="108" height="70" rx="18" fill="url(#core)" opacity=".95"><animate attributeName="opacity" values=".8;1;.8" dur="3s" repeatCount="indefinite"/></rect>
+      <text x="240" y="160" text-anchor="middle" fill="#140f0a" font-size="13" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="600">Nerve Center</text>
+      <text x="240" y="178" text-anchor="middle" fill="#140f0a" font-size="9.5">${P.hub}</text>`;
+  L.innerHTML=l;N.innerHTML=n;
+}
+function setPhase(k){
+  const P=phases[k];
+  $$('#switch button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));
+  const on=$(`#switch button[data-p="${k}"]`),pill=$('#pill');
+  pill.style.width=on.offsetWidth+'px';pill.style.left=on.offsetLeft+'px';pill.style.background=P.c;
+  const ph=$('#phase');ph.style.setProperty('--pc',P.c);
+  $('#phLbl').textContent=P.lbl;$('#phTitle').textContent=P.t;$('#phPeriod').textContent=P.p;
+  $('#phList').innerHTML=P.li.map((t,i)=>`<li style="animation-delay:${i*.06}s">${t}</li>`).join('');
+  drawArch(k);
+}
+$$('#switch button').forEach(b=>b.addEventListener('click',()=>setPhase(b.dataset.p)));
+setPhase('old');addEventListener('resize',()=>setPhase($('#switch .on').dataset.p));
+let autoSwitched=false;
+
+/* module filters */
+$$('#filters button').forEach(b=>b.addEventListener('click',()=>{
+  $$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  $$('#modules .mod').forEach((m,i)=>{const show=f==='all'||m.dataset.c===f;m.classList.toggle('hide',!show);
+    if(show&&!RM){m.style.opacity=0;m.style.transform='translateY(10px)';setTimeout(()=>{m.style.opacity=1;m.style.transform=''},30+i*25)}});
+}));
+const mc={rev:'var(--coral)',fin:'var(--amber)',ops:'var(--violet)',guest:'var(--teal)'};
+$$('#modules .mod').forEach(m=>m.style.setProperty('--mc',mc[m.dataset.c]));
+
+/* project tilt + modal */
+const projData={
+  allen:{d:'EdTech',t:'ALLEN: Broadcasting & Reporting Portal',c:'var(--teal)',li:['Built the broadcasting module educators use to push content to students, from the admin UI down to the API.','Made it work on web and mobile from a single codebase, and kept it stable under 5K+ concurrent users.','Built reporting and analytics in AG Grid for attendance, test results and faculty data, with filtering, sorting and drill-downs by role.'],tags:['Next.js','TypeScript','Node.js','Redux Toolkit','AG Grid','PostgreSQL']},
+  vidysea:{d:'EdTech · AI',t:'VIDYSEA: Psychometric Assessment Platform',c:'var(--violet)',li:['Integrated AWS Bedrock to generate personalised student reports, using async processing and polling with backoff so the UI never blocks.','Built the bulk student onboarding pipeline for schools.','Built a LangGraph natural-language query interface over assessment data so non-technical staff can pull reports.','Built dynamic test creation, scheduling and a central portal for managing assessments.'],tags:['Next.js','Node.js','PostgreSQL','Redis','AWS Bedrock','LangGraph','WebSockets']},
+  bimapay:{d:'FinTech',t:'BIMAPAY: Loan & Insurance Platform',c:'var(--coral)',li:['Led frontend and backend for a loan and insurance product handling sensitive financial data.','Built multi-step onboarding with OTP verification for Aadhaar, PAN and loan applications.','Integrated credit-bureau, payment and KYC APIs.','Designed for reliability: retry logic, fallback states and payment status reconciliation, so nothing fails silently.'],tags:['Next.js','NestJS','TypeScript','PostgreSQL','Redis','AWS']}
+};
+const modal=$('#modal');let lastFocus;
+function openModal(k){const p=projData[k];lastFocus=document.activeElement;
+  $('.modal-card').style.setProperty('--pc',p.c);$('#mDom').textContent=p.d;$('#mDom').style.color=p.c;$('#mTitle').textContent=p.t;
+  $('#mList').innerHTML=p.li.map(x=>`<li>${x}</li>`).join('');$('#mTags').innerHTML=p.tags.map(x=>`<span class="tag">${x}</span>`).join('');
+  modal.classList.add('show');modal.setAttribute('aria-hidden','false');$('#mClose').focus()}
+function closeModal(){modal.classList.remove('show');modal.setAttribute('aria-hidden','true');lastFocus&&lastFocus.focus()}
+$('#mClose').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+$$('.proj').forEach(p=>{
+  p.addEventListener('click',()=>openModal(p.dataset.proj));
+  p.addEventListener('keydown',e=>{if(e.key==='Enter')openModal(p.dataset.proj)});
+  if(RM)return;
+  p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    p.style.setProperty('--px',x*100+'%');p.style.setProperty('--py',y*100+'%');
+    p.style.transform=`rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) translateY(-4px)`});
+  p.addEventListener('pointerleave',()=>{p.style.transform=''});
+});
+
+/* skills marquee */
+const chips=[['React','--coral'],['Next.js','--ink'],['TypeScript','--violet'],['Node.js','--teal'],['NestJS','--pink'],['PostgreSQL','--violet'],['Supabase','--teal'],['Redis','--coral'],['Tailwind CSS','--teal'],['Redux Toolkit','--violet'],['AWS','--amber'],['Docker','--violet'],['GraphQL','--pink']];
+const chips2=[['LangGraph','--teal'],['OpenAI','--ink'],['AWS Bedrock','--amber'],['Bull queues','--coral'],['Webhooks','--violet'],['Keycloak','--pink'],['RBAC','--amber'],['GitHub Actions','--ink'],['Jest','--coral'],['AG Grid','--teal'],['Vercel','--ink'],['Sentry','--violet'],['MongoDB','--teal']];
+const mk=a=>a.map(([t,c])=>`<span class="chip" style="--cc:var(${c})"><i></i>${t}</span>`).join('');
+$('#m1').innerHTML=mk(chips)+mk(chips);$('#m2').innerHTML=mk(chips2)+mk(chips2);
+
+/* reveal + triggers */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;const t=e.target;
+  t.classList.add('in');setTimeout(()=>t.style.transitionDelay='',1200);
+  $$('[data-count]',t).forEach(countUp);if(t.dataset.count)countUp(t);
+  $$('[data-h]',t).forEach(s=>s.style.height=s.dataset.h+'px');
+  $$('[data-w]',t).forEach(s=>s.style.width=s.dataset.w+'%');
+  io.unobserve(t);
+}),{threshold:.15});
+$$('.reveal,.band').forEach(el=>io.observe(el));
+// stagger siblings
+$$('.metrics .metric,.projects .proj,.skillgrid .sk').forEach((el,i)=>el.style.transitionDelay=(i%4)*.08+'s');
+
+/* website journey mock */
+(function(){
+const card=(n,a,p)=>`<div class="wcard"><div class="im"></div><div><b>${n}</b>${a} · from ${p}</div></div>`;
+const S=[
+ ['Search','Maps, dates and guests, with live availability','bnbmehomes.com/search?city=dubai',
+  `<div class="wk">Stays in Dubai</div><div class="wsearch"><span>📍 Dubai Marina</span><span>12 – 16 Jan</span><span>2 guests</span><em>Search</em></div><div class="wgrid">${card('Marina View 1BR','Marina','AED 540')}${card('Palm Retreat 2BR','Palm','AED 890')}${card('Downtown Loft','Downtown','AED 620')}</div><div class="wmap"><i style="left:30px;top:30px"></i><i style="left:70px;top:50px;background:#9d8cff"></i><i style="left:50px;top:15px;background:#3ee6c1"></i></div>`],
+ ['Property','365-day "from" price, calendar and minimum stay','bnbmehomes.com/properties/marina-view-1br',
+  `<div class="wprop"><div class="im"></div><div class="wbox"><div class="pr">AED 540 <small style="font-size:11px">/ night</small></div><div class="wcal">${Array.from({length:21},(_,i)=>`<i class="${[3,4,5,6].includes(i)?'s':[10,11,17].includes(i)?'b':''}"></i>`).join('')}</div><div class="row"><span>Min stay</span><b>3 nights</b></div><div class="row"><span>Next available</span><b>12 Jan</b></div><div class="wbtn">Check availability</div></div></div>`],
+ ['Book','Guest details and price breakdown','bnbmehomes.com/book/marina-view-1br',
+  `<div class="wk">Confirm your stay</div><div class="wbox" style="max-width:340px"><div class="row"><span>4 nights × AED 540</span><b>AED 2,160</b></div><div class="row"><span>Cleaning</span><b>AED 150</b></div><div class="row"><span>Taxes &amp; fees</span><b>AED 116</b></div><div class="row" style="border:0"><span><b>Total</b></span><b>AED 2,426</b></div><div class="wbtn">Continue to payment</div></div>`],
+ ['Pay','Online payment, then optional extras','bnbmehomes.com/booking/BNB-2481/pay',
+  `<div class="wk">Secure payment</div><div class="wbox" style="max-width:340px"><div class="row"><span>Card</span><b>•••• •••• •••• 4242</b></div><div class="row"><span>Extras</span><b>Late check-out</b></div><div class="row" style="border:0"><span>Amount</span><b>AED 2,426</b></div><div class="wbtn">Pay now</div></div>`],
+ ['Confirmed','Booking created in the channel manager','bnbmehomes.com/booking/BNB-2481/confirmed',
+  `<div class="wok"><div><div class="tick">✓</div><div class="wk" style="margin:0">You're booked!</div><p style="font-size:13px;color:#666;margin-top:6px">Reference BNB-2481 · synced to operations</p></div></div>`]
+];
+const list=$('#wSteps'),view=$('#wView'),url=$('#wUrl');let cur=0,timer;
+list.innerHTML=S.map((s,i)=>`<button data-i="${i}" title="${s[1]}">${i+1}. ${s[0]}</button>`).join('');
+function set(i){cur=i;$$('button',list).forEach((b,j)=>b.classList.toggle('on',j===i));url.textContent=S[i][2];view.innerHTML=S[i][3]}
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clearInterval(timer);set(+b.dataset.i)});
+set(0);
+if(!RM){new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){timer=setInterval(()=>set((cur+1)%S.length),2600);o.disconnect()}}),{threshold:.4}).observe(view)}
+})();
+
+/* links that open a project tab */
+
+
+/* steppers */
+(function(){
+const D={
+ vidysea:[['Build the test','Question types, sections, sub-sections and scoring rules.'],['Schedule','Assessment scheduler with reminder emails that carry an OTP.'],['Take the test','Students sign in with OTP, in their language.'],['Score','Interpretation rules: cumulative, VARK and career-interest sub-levels.'],['Report','AI-assisted report on AWS Bedrock; detailed, snapshot or combined PDF.']],
+ allen:[['Create','Draft a broadcast with a title and description.'],['Target','Pick batches; the filters depend on your role.'],['Attach','Images and PDFs, previewed locally before upload.'],['Review','Edit drafts and check details and status.'],['Send','Delivered to students on web and mobile.']],
+ bimapay:[['Apply','Basic details: name, PAN, date of birth, income, pincode.'],['Verify PAN','PAN checked against the national registry.'],['Credit check','Credit bureau score decides the eligible bucket.'],['Pick an EMI','Loan offer with tenure and repayment schedule.'],['KYC','Central KYC or Aadhaar OTP, plus a selfie face match.'],['E-mandate','UPI Autopay or e-NACH for monthly EMIs.'],['Sign','Contract OTP and Aadhaar e-sign.'],['Pay & disburse','Down payment online; the loan is paid out to the insurer.']],
+ servup_hire:[['Post a role','Role, skills, pay, hours and location for the restaurant or shop.'],['Match','Workers are matched by skills, availability and distance.'],['Applications','Candidates apply with their profile and experience.'],['Shortlist','The owner reviews, shortlists and messages candidates.'],['Hire','The offer is accepted and the worker joins the business team.']],
+ servup_shift:[['Create a shift','Date, start and end time, role and location.'],['Assign','Pick someone from the team or open it to available workers.'],['Clash check','Overlapping shifts and unavailable days are blocked.'],['Notify','The worker gets the shift details by email.'],['Confirm','The worker accepts or declines; the rota updates.']],
+ servup_appr:[['Work the shift','The worker logs start, end and break times.'],['Submit hours','Hours go to the manager for review.'],['Review','Actual hours are compared with the scheduled shift.'],['Approve or reject','The manager approves, or rejects with a note to fix.'],['Pay','Approved hours are locked and feed into payouts.']],
+ servup:[['Register','Email and password, user type set to employer.'],['Verify email','OTP stored in Redis; the account is created only after verification.'],['Account holder','Name, job title, date of birth and profile photo.'],['Business','Business details with multiple addresses.'],['Venue profile','Venue type, description and social links.'],['Team','Branches, departments and roles.'],['Hiring needs','The positions the venue wants to fill.'],['Subscription','Plan with free trial; Stripe payment intent.'],['Submit','Profile submitted for review.']]
+};
+$$('.stepper').forEach(el=>{
+  const data=D[el.dataset.steps];let cur=0,timer;
+  el.innerHTML=`<div class="steps">${data.map((d,i)=>`<button data-i="${i}" aria-label="Step ${i+1}: ${d[0]}">${i+1}</button>`).join('')}</div><div class="step-info"></div>`;
+  const btns=$$('button',el),info=$('.step-info',el);
+  const set=i=>{cur=i;btns.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i)});info.innerHTML=`<b>${i+1}. ${data[i][0]}</b><span>${data[i][1]}</span>`};
+  btns.forEach(b=>b.addEventListener('click',()=>{clearInterval(timer);set(+b.dataset.i)}));
+  set(0);
+  if(!RM)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){timer=setInterval(()=>set((cur+1)%data.length),2300);o.disconnect()}}),{threshold:.5}).observe(el);
+});
+$$('.ftabs').forEach(t=>{const box=t.parentElement;$$('button',t).forEach(b=>b.addEventListener('click',()=>{$$('button',t).forEach(x=>x.classList.toggle('on',x===b));$$('.stepper',box).forEach(st=>st.hidden=st.dataset.flow!==b.dataset.f)}))});
+})();
+
+</script>
+</body>
+</html>
