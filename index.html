@@ -11,7 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23ff7a59'/><text x='16' y='22' font-family='Georgia' font-style='italic' font-size='17' font-weight='700' fill='%230d0b14' text-anchor='middle'>P</text></svg>">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <style>
 :root{
   --bg:#eef0f3; --bg2:#e6e9ee; --card:#ffffff; --card2:#f4f6f9; --line:#dde1e7; --line2:#c9ced7;
@@ -1054,6 +1056,27 @@ body.docked .dock{transform:translate(-50%,0);opacity:1}
 .intro.ready .box .wl{opacity:1;transform:none}
 .intro.ready .pct{color:#e11d48}
 @media(max-width:640px){.intro small{display:none}.intro .boot{font-size:11px}}
+/* ===== v14 · loading screen: hello in many languages, phone layout ===== */
+.intro .box{font-family:var(--sans),"Noto Sans","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Bengali","Noto Sans JP","Noto Sans KR","Noto Sans Arabic",system-ui,sans-serif;overflow:hidden}
+.intro .box .hi{font-weight:700;font-size:clamp(34px,5.4vw,58px);letter-spacing:-.03em;white-space:nowrap;line-height:1.25;animation:fadeIn .3s .9s forwards}
+.intro .box .hi:lang(ja),.intro .box .hi:lang(ko),.intro .box .hi:lang(ta),.intro .box .hi:lang(bn),.intro .box .hi:lang(hi),.intro .box .hi:lang(ar){letter-spacing:0;font-size:clamp(28px,4.4vw,48px)}
+.intro .box .hi.swap{animation:hiIn .16s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hiIn{from{opacity:0;transform:translateY(35%)}to{opacity:1;transform:none}}
+.intro.ready .box .hi{opacity:0!important;transform:translateY(-55%)!important;animation:none;transition:opacity .25s,transform .35s cubic-bezier(.7,0,.2,1)}
+.intro .lang{position:absolute;left:0;right:0;text-align:center;font:500 11px var(--mono);letter-spacing:.08em;color:var(--dim);opacity:0;animation:fadeIn .4s 1s forwards;font-family:var(--mono),"Noto Sans","Noto Sans Devanagari",system-ui,sans-serif}
+.intro .lang b{display:inline-block;font-weight:500}
+.intro .lang b.swap{animation:langIn .16s cubic-bezier(.2,.8,.2,1) both}
+@keyframes langIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.intro.ready .lang{opacity:0!important;transition:opacity .25s}
+/* phones: the counter moves to the top, the log stays at the bottom, nothing overlaps */
+@media(max-width:640px){
+  .intro .pct{top:max(18px,env(safe-area-inset-top));bottom:auto;right:20px;font-size:64px}
+  .intro .boot{left:20px;right:20px;bottom:max(22px,env(safe-area-inset-bottom));font-size:11px;line-height:1.8}
+  .intro .box .hi{font-size:clamp(30px,10vw,44px)}
+  .intro .box .hi:lang(ja),.intro .box .hi:lang(ko),.intro .box .hi:lang(ta),.intro .box .hi:lang(bn),.intro .box .hi:lang(hi),.intro .box .hi:lang(ar){font-size:clamp(24px,7.6vw,36px)}
+  .intro .lang{font-size:10.5px}
+}
+
 
 /* command palette */
 .kbtn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 12px;margin-left:10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:500 13.5px var(--sans);cursor:pointer;transition:border-color .2s,color .2s,transform .2s}
@@ -2121,14 +2144,15 @@ $$('.hl,.fde,.ai-item,.ph-kpis.imp>div,.panel,.metric').forEach(c=>{
 const run=force=>{
   if(!force&&(RM||sessionStorage.getItem('pk-intro')))return;
   sessionStorage.setItem('pk-intro','1');
-  const W=Math.min(420,innerWidth*.72),cx=innerWidth/2,cy=innerHeight/2,o=document.createElement('div');
+  const W=Math.min(420,innerWidth*(innerWidth<641?.84:.72)),cx=innerWidth/2,cy=innerHeight/2,o=document.createElement('div');
   o.className='intro';o.setAttribute('aria-hidden','true');
   o.innerHTML=`<i class="ln v" style="left:${cx-W/2}px"></i><i class="ln v" style="left:${cx+W/2}px;animation-delay:.08s"></i><i class="ln h" style="top:${cy-55}px"></i><i class="ln h" style="top:${cy+55}px;animation-delay:.18s"></i>
 <i class="bar" style="top:${cy+55}px"></i>
 <small style="right:${cx+W/2+12}px;top:${cy-75}px">Piyush Kumar Upadhyay</small><small style="left:${cx+W/2+12}px;top:${cy-75}px">Software Engineer</small>
 <small style="right:${cx+W/2+12}px;top:${cy+62}px">Full stack</small><small style="left:${cx+W/2+12}px;top:${cy+62}px">Portfolio · 2026</small>
 <div class="boot"></div><div class="pct"><b>000</b><span>%</span></div>
-<div class="box"><span class="ld">Loading</span><span class="wl">Welcome.</span></div>`;
+<div class="box"><span class="hi" lang="hi">नमस्ते</span><span class="wl">Welcome.</span></div>
+<div class="lang" style="top:${cy+70}px"><b>हिन्दी · Hindi</b></div>`;
   document.body.appendChild(o);document.body.classList.add('intro-on');
   const boot=o.querySelector('.boot'),pct=o.querySelector('.pct b'),bar=o.querySelector('.bar');
   const log=t=>{const d=document.createElement('div');d.innerHTML=t;boot.appendChild(d)};
@@ -2137,15 +2161,27 @@ const run=force=>{
     ['eye',new Promise(r=>setTimeout(r,450))]];
   let done=0,shown=0,target=8,t0=performance.now(),finished=false;
   log('<em>$</em> boot portfolio');
+  /* hello in the languages of the people this site is for, then Welcome */
+  const HI=[['नमस्ते','hi','हिन्दी · Hindi'],['Hello','en','English'],['Hola','es','Español · Spanish'],['Bonjour','fr','Français · French'],
+    ['こんにちは','ja','日本語 · Japanese'],['வணக்கம்','ta','தமிழ் · Tamil'],['Ciao','it','Italiano · Italian'],['안녕하세요','ko','한국어 · Korean'],
+    ['مرحبا','ar','العربية · Arabic'],['Olá','pt','Português · Portuguese'],['নমস্কার','bn','বাংলা · Bengali'],['Hallo','de','Deutsch · German']];
+  const hi=o.querySelector('.hi'),lang=o.querySelector('.lang b');let cur=0;
+  const greet=el=>{const i=Math.max(0,Math.min(HI.length-1,Math.floor((el-1050)/165)));  /* starts once the box has opened, ~1 s in */if(i===cur)return;cur=i;const [w,l,n]=HI[i];
+    hi.textContent=w;hi.lang=l;hi.dir=l==='ar'?'rtl':'ltr';lang.textContent=n;
+    hi.classList.remove('swap');lang.classList.remove('swap');void hi.offsetWidth;hi.classList.add('swap');lang.classList.add('swap')};
   const names={fonts:'loading type ··· Geist',page:'fetching projects ··· 6',eye:'waking the eye ··· ok'};
   steps.forEach(([k,p])=>Promise.race([p,new Promise(r=>setTimeout(r,3500))]).then(()=>{done++;target=Math.max(target,Math.round(done/steps.length*100));log(names[k]+' <b>✓</b>')}));
-  (function tick(now){
-    const min=Math.min(100,(now-t0)/14);              /* never faster than ~1.4 s */
+  /* next frame: animation frame when the browser paints, a timer when it does not (background tabs, embedded views) */
+  const next=()=>{let f=0;const go=()=>{if(f)return;f=1;tick(performance.now())};requestAnimationFrame(go);setTimeout(go,80)};
+  setTimeout(()=>end(),8000);                       /* never hold the page longer than 8 s */
+  function tick(now){
+    const min=Math.min(100,(now-t0)/28);              /* never faster than ~2.8 s, so the greetings can be read */
     shown+=(Math.min(target,min)-shown)*.12;if(target>=100&&min>=100&&shown>99.4)shown=100;
-    pct.textContent=String(Math.floor(shown)).padStart(3,'0');bar.style.transform=`scaleX(${shown/100})`;
-    if(shown<100)return requestAnimationFrame(tick);
+    pct.textContent=String(Math.floor(shown)).padStart(3,'0');bar.style.transform=`scaleX(${shown/100})`;greet(now-t0);
+    if(shown<100)return next();
     o.classList.add('ready');setTimeout(end,900);
-  })(t0);
+  }
+  tick(t0);
   let gone=false;function end(){if(gone)return;gone=true;o.classList.add('out');document.body.classList.remove('intro-on');setTimeout(()=>o.remove(),750)}
   o.addEventListener('click',end);addEventListener('keydown',end,{once:true});
 };
