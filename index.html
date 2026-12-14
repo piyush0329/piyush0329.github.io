@@ -668,6 +668,7 @@ nav.menu-open .menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
 
 /* hero name: variable weight follows the cursor */
 h1 .ch{font-style:inherit;transition:font-variation-settings .35s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:780px),(hover:none){h1 .ch{font-variation-settings:normal!important}}
 
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:10px;border:2px solid var(--bg)}
 
@@ -1964,7 +1965,9 @@ const base=c=>parseInt(getComputedStyle(c.closest('em')||c.parentElement).fontWe
 let raf=0,mx=-1e4,my=-1e4;
 const paint=()=>{raf=0;const rs=chars.map(c=>c.getBoundingClientRect());chars.forEach((c,j)=>{const r=rs[j],d=Math.hypot(mx-(r.left+r.width/2),my-(r.top+r.height/2));
   const k=Math.max(0,1-d/260),b=base(c);c.style.fontVariationSettings=`"wght" ${Math.round(b+(900-b)*k*k)}`})};
-$('.hero').addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(paint)});
+const wide=matchMedia('(hover:hover) and (pointer:fine) and (min-width:781px)');
+const off=()=>chars.forEach(c=>c.style.fontVariationSettings='');wide.addEventListener('change',()=>{if(!wide.matches)off()});
+$('.hero').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!wide.matches)return;mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(paint)});
 $('.hero').addEventListener('pointerleave',()=>{mx=my=-1e4;if(!raf)raf=requestAnimationFrame(paint)});
 })();
 
