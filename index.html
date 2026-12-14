@@ -668,7 +668,7 @@ nav.menu-open .menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
 
 /* hero name: variable weight follows the cursor */
 h1 .ch{font-style:inherit;transition:font-variation-settings .35s cubic-bezier(.2,.8,.2,1)}
-@media(max-width:780px),(hover:none){h1 .ch{font-variation-settings:normal!important}}
+h1 .wd{display:inline-block;white-space:nowrap}h1 .gap.brk{display:block;height:0;overflow:hidden}
 
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:10px;border:2px solid var(--bg)}
 
@@ -1951,24 +1951,39 @@ $$('a',ul).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('menu-open')){setMenu(false);mb.focus()}});
 document.addEventListener('click',e=>{if(nav.classList.contains('menu-open')&&!nav.contains(e.target))setMenu(false)});
 /* hero name: letters thicken near the cursor */
-const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-if(RM||!fine)return;
+if(RM)return;
 const h1=$('.hero h1');h1.setAttribute('aria-label',h1.textContent.replace(/\s+/g,' ').trim());
-const chars=[];
+const chars=[],words=[],gaps=[];
 $$('.l > span',h1).forEach(sp=>{
   const tw=document.createTreeWalker(sp,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
-  nodes.forEach(n=>{const f=document.createDocumentFragment();[...n.textContent].forEach(c=>{
-    if(c===' '){f.appendChild(document.createTextNode(' '));return}
-    const i=document.createElement('i');i.className='ch';i.setAttribute('aria-hidden','true');i.textContent=c;f.appendChild(i);chars.push(i)});n.replaceWith(f)});
+  nodes.forEach(n=>{const f=document.createDocumentFragment();n.textContent.split(/( +)/).forEach(w=>{if(!w)return;
+    if(/^ +$/.test(w)){const g=document.createElement('span');g.className='gap';g.textContent=' ';f.appendChild(g);gaps.push(g);return}
+    const wd=document.createElement('span');wd.className='wd';
+    [...w].forEach(c=>{const i=document.createElement('i');i.className='ch';i.setAttribute('aria-hidden','true');i.textContent=c;wd.appendChild(i);chars.push(i)});
+    f.appendChild(wd);words.push(wd)});n.replaceWith(f)});
 });
 const base=c=>parseInt(getComputedStyle(c.closest('em')||c.parentElement).fontWeight)||400;
-let raf=0,mx=-1e4,my=-1e4;
-const paint=()=>{raf=0;const rs=chars.map(c=>c.getBoundingClientRect());chars.forEach((c,j)=>{const r=rs[j],d=Math.hypot(mx-(r.left+r.width/2),my-(r.top+r.height/2));
-  const k=Math.max(0,1-d/260),b=base(c);c.style.fontVariationSettings=`"wght" ${Math.round(b+(900-b)*k*k)}`})};
-const wide=matchMedia('(hover:hover) and (pointer:fine) and (min-width:781px)');
-const off=()=>chars.forEach(c=>c.style.fontVariationSettings='');wide.addEventListener('change',()=>{if(!wide.matches)off()});
-$('.hero').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!wide.matches)return;mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(paint)});
-$('.hero').addEventListener('pointerleave',()=>{mx=my=-1e4;if(!raf)raf=requestAnimationFrame(paint)});
+let raf=0,mx=-1e4,my=-1e4,top=900;
+/* lock the layout to the boldest state, so bolding never rewraps a line or moves the text below */
+const layout=()=>{
+  const keep=chars.map(c=>c.style.fontVariationSettings);gaps.forEach(g=>g.classList.remove('brk'));
+  const room=h1.clientWidth-2;
+  for(top=900;top>500;top-=50){chars.forEach(c=>c.style.fontVariationSettings=`"wght" ${top}`);if(words.every(w=>w.getBoundingClientRect().width<=room))break}
+  gaps.forEach(g=>{const a=g.previousElementSibling,b=g.nextElementSibling;if(a&&b&&b.getBoundingClientRect().top>a.getBoundingClientRect().top+4)g.classList.add('brk')});
+  chars.forEach((c,k)=>c.style.fontVariationSettings=keep[k]);
+};
+const paint=()=>{raf=0;const rs=chars.map(c=>c.getBoundingClientRect()),R=innerWidth<781?150:260;chars.forEach((c,j)=>{const r=rs[j],d=Math.hypot(mx-(r.left+r.width/2),my-(r.top+r.height/2));
+  const k=Math.max(0,1-d/R),b=base(c),t=Math.max(b,top);c.style.fontVariationSettings=`"wght" ${Math.round(b+(t-b)*k*k)}`})};
+const at=(x,y)=>{mx=x;my=y;if(!raf)raf=requestAnimationFrame(paint)};
+layout();document.fonts&&document.fonts.ready.then(layout);addEventListener('load',layout);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,120)});
+const hero=$('.hero');
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;at(e.clientX,e.clientY)});
+hero.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')at(-1e4,-1e4)});
+/* phones: touching or dragging over the name bolds the letters under the finger, then they relax */
+let tt;const tch=e=>{const t=e.touches[0];if(!t)return;clearTimeout(tt);at(t.clientX,t.clientY)};
+h1.addEventListener('touchstart',tch,{passive:true});h1.addEventListener('touchmove',tch,{passive:true});
+h1.addEventListener('touchend',()=>{clearTimeout(tt);tt=setTimeout(()=>at(-1e4,-1e4),700)},{passive:true});
 })();
 
 (function(){
